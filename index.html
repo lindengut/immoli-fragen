@@ -294,11 +294,13 @@ const go=d=>{S.step=Math.max(0,Math.min(LAST,S.step+d));show();window.scrollTo({
 document.getElementById('next').addEventListener('click',()=>go(1));
 document.getElementById('back').addEventListener('click',()=>go(-1));
 document.getElementById('copyPrompt').addEventListener('click',async()=>{const p=document.getElementById('prompt'),m=document.getElementById('promptMsg');try{await navigator.clipboard.writeText(p.value);m.textContent='Kopiert. Jetzt ChatGPT öffnen, einfügen und abschicken.'}catch(e){p.hidden=false;p.focus();p.select();m.textContent='Bitte den Text unten selbst kopieren (gedrückt halten, dann „Kopieren“).'}});
+let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
 document.getElementById('doc').addEventListener('click',async()=>{
  const m=document.getElementById('msg');let blob=null;
  try{blob=makePdf()}catch(e){blob=null}
  if(!blob){m.textContent='Das Dokument konnte nicht erstellt werden. Bitte „Oder als Text per WhatsApp senden“ verwenden.';return}
  const name='IMMOLI Website-Briefing.pdf';
+ if(dl){try{const r=await dl.save({filename:name,data:blob});m.textContent=r.status==='saved'?'Das Dokument wurde gespeichert. Bitte per WhatsApp oder Mail an Franz schicken.':'Danke! Das Dokument ist unterwegs.';return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited')){m.textContent='Abgebrochen. Einfach noch einmal tippen.';return}}}
  let file=null;try{file=new File([blob],name,{type:'application/pdf'})}catch(e){}
  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
   try{await navigator.share({files:[file],title:'Website-Briefing IMMOLI',text:'Hallo Franz, hier unsere Antworten zur neuen Website. LG Michaela & Martin'});m.textContent='Danke! Wählt in der Liste WhatsApp und dann Franz aus.';return}
