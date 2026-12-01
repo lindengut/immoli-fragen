@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}</style>
+<title>Befund immoli.at</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: eine freundliche, kurze Nachricht unter Geschäftspartnern
+   IDEA ein kurzer Klick-Weg wie ein gutes Handy-Formular: eine Frage pro Karte, antippen, fertig
+   PICTURE die Karte selbst, mit großen Antippen-Feldern und Fortschritt oben
+   COLOUR Stein #e7e4df, Schwarz, Ziegelrot #c8371e, weiße Karte; Nacht #171513
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
+   LAYOUT Handy: Karte füllt den Bildschirm, Weiter-Knopf unten; Laptop: Karte mittig, max 760px */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--card:light-dark(#ffffff,#221f1c);--ink:light-dark(#141210,#efebe5);--mut:light-dark(#5f5850,#b3aca3);--rule:light-dark(#d9d3cb,#3a3530);--red:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#fbeae6,#3a201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.shell{max-width:760px;margin:0 auto;padding-block:clamp(14px,3vw,40px);padding-left:max(4vw,14px,env(safe-area-inset-left,0px));padding-right:max(4vw,14px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;color:var(--mut)}
+.brand{font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.brand i{font-style:normal;color:var(--red)}
+.prog{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .35s}
+.card{background:var(--card);border-radius:18px;padding:clamp(22px,4vw,40px);box-shadow:0 1px 0 var(--rule)}
+.step[hidden]{display:none}
+.kicker{color:var(--red);font-weight:700;font-size:15px;margin:0 0 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(25px,4.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px;font-weight:800}
+p{margin:0 0 14px}
+.sub{color:var(--mut)}
+.time{display:inline-flex;gap:8px;align-items:center;background:var(--soft);color:var(--red);font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;margin-bottom:22px}
+.finds{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin:18px 0 8px}
+@media(min-width:720px){.finds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.find{border:2px solid var(--rule);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;background:var(--card);color:var(--ink);text-align:left;font:inherit}
+.find svg{width:44px;height:44px}
+.find b{font-size:18px;line-height:1.2}
+.find span{color:var(--mut);font-size:15.5px;line-height:1.45;flex:1}
+.find em{font-style:normal;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;color:var(--mut);margin-top:4px}
+.find em::before{content:"";width:20px;height:20px;border:2px solid currentColor;border-radius:6px;flex:none}
+.find.on{border-color:var(--red);background:var(--soft)}
+.find.on em{color:var(--red)}
+.find.on em::before{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='white' stroke-width='2.6'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--red)}
+.small{font-size:15px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.chip{min-height:48px;padding:10px 16px;border-radius:99px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font:500 16px inherit;font-family:inherit;cursor:pointer}
+.chip:hover{border-color:var(--red)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.qq{padding:16px 0;border-top:1px solid var(--rule)}
+.qq:first-of-type{border-top:0;padding-top:4px}
+.qq h3{font-size:18px;margin:0}
+.qq .chips{margin-top:10px}
+textarea{width:100%;min-height:130px;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:12px;padding:12px 14px;resize:vertical;margin-top:8px}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--red)}
+input[type=text]{width:100%;min-height:50px;font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:12px;padding:10px 14px;margin-top:6px}
+.mic{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
+.mic svg{flex:none;color:var(--red);margin-top:2px}
+.nav{display:flex;gap:10px;margin-top:24px;align-items:center}
+.btn{min-height:54px;padding:12px 22px;border-radius:14px;border:0;font:700 17px inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.go{background:var(--red);color:#fff;flex:1}
+.go:hover{filter:brightness(1.08)}
+.back{background:transparent;color:var(--mut);border:2px solid var(--rule)}
+.wa{background:#1f9d55;color:#fff;width:100%}
+.sum{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.sum li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule);font-size:15.5px}
+.sum li b{color:var(--mut);font-weight:500}
+.sum li span{font-weight:700}
+.msg{font-size:15px;color:var(--mut);margin-top:10px;min-height:1.3em}
+.foot{text-align:center;font-size:13.5px;color:var(--mut);margin-top:16px}
+@media(max-width:560px){.card{border-radius:14px}.sum li{grid-template-columns:minmax(0,1fr);gap:2px}.nav{position:sticky;bottom:0;background:var(--card);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));margin-inline:-4px;margin-bottom:-8px}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+
+<div class="shell">
+  <div class="top"><span class="brand">story<i>doo</i></span><span id="stepTxt">Schritt 1 von 6</span></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="card">
+
+    <section class="step" data-s="0">
+      <p class="kicker">Eure neue Website</p>
+      <h1>Hallo Michaela und Martin!</h1>
+      <p>Ich hoffe, euch geht es gut und ihr habt einen schönen Abend. Wie besprochen habe ich mir eure Website kurz angesehen, damit ich mir einen Überblick machen kann.</p>
+      <p class="sub">Damit es weitergehen kann, brauche ich ein paar Infos von euch. Meistens reicht es, etwas anzutippen. Alles Weitere besprechen wir dann gemeinsam.</p>
+      <span class="time"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>dauert ca. 3 Minuten</span>
+    </section>
+
+    <section class="step" data-s="1" hidden>
+      <p class="kicker">Kurz zur Info</p>
+      <h2>Das ist uns aufgefallen</h2>
+      <p class="sub">Drei Punkte, die wir bei der neuen Seite besser machen wollen. Ihr müsst hier nichts tun.</p>
+      <div class="finds" id="finds"></div>
+      <p class="small">Dazu kommen ein paar Kleinigkeiten wie Tippfehler und Platzhaltertext. Die schicke ich euch extra.</p>
+    </section>
+
+    <section class="step" data-s="2" hidden>
+      <h2>Was soll die neue Seite bringen?</h2>
+      <p class="sub">Mehrere Antworten möglich.</p>
+      <div class="chips" data-k="ziel" data-multi></div>
+      <label for="zielAnders" class="small" style="display:block;margin-top:14px">Etwas anderes? (optional)</label>
+      <input type="text" id="zielAnders" data-t placeholder="z. B. mehr Anfragen aus Bayern">
+    </section>
+
+    <section class="step" data-s="3" hidden>
+      <h2>Wer verkauft meistens an euch?</h2>
+      <p class="sub">Mehrere Antworten möglich.</p>
+      <div class="chips" data-k="kunden" data-multi></div>
+      <label for="kundenAnders" class="small" style="display:block;margin-top:14px">Noch jemand anderer? (optional)</label>
+      <input type="text" id="kundenAnders" data-t placeholder="z. B. Gemeinden, Firmen …">
+    </section>
+
+    <section class="step" data-s="4" hidden>
+      <h2>Zwei schnelle Fragen</h2>
+      <div class="qq"><h3>Echte Fotos von euch</h3><div class="chips" data-k="fotos"></div></div>
+      <div class="qq"><h3>Wann soll die neue Seite online sein?</h3><div class="chips" data-k="wann"></div></div>
+    </section>
+
+    <section class="step" data-s="5" hidden>
+      <h2>Wie soll die Seite aussehen?</h2>
+      <p class="sub">Welcher Stil passt zu euch? Mehrere Antworten möglich.</p>
+      <div class="chips" data-k="stil" data-multi></div>
+      <div class="qq" style="margin-top:16px;border-top:1px solid var(--rule);padding-top:16px"><h3>Logo und Farben</h3><p class="small" style="margin:2px 0 0">Habt ihr schon ein festes Erscheinungsbild (Logo, Farben, Schrift)?</p><div class="chips" data-k="ci"></div></div>
+      <label for="farben" class="small" style="display:block;margin-top:4px">Welche Farben habt ihr oder wünscht ihr euch? (optional)</label>
+      <input type="text" id="farben" data-t placeholder="z. B. Schwarz-Weiß wie das Logo, gern etwas Grün …">
+      <label for="links" class="small" style="display:block;margin-top:16px">Websites, die euch gefallen (gern einfach den Link einfügen)</label>
+      <textarea id="links" data-t style="min-height:90px" placeholder="z. B. www.beispiel.at, die Farben und die großen Fotos gefallen uns"></textarea>
+      <label for="nicht" class="small" style="display:block;margin-top:12px">Was gefällt euch gar nicht? (optional)</label>
+      <input type="text" id="nicht" data-t placeholder="z. B. zu viel Text, zu bunt …">
+    </section>
+
+    <section class="step" data-s="6" hidden>
+      <h2>Noch etwas, das euch wichtig ist?</h2>
+      <p class="sub">Wünsche, Ideen, Fragen … Kann auch leer bleiben.</p>
+      <label for="frei" class="small">Eure Nachricht</label>
+      <textarea id="frei" data-t placeholder="z. B. Wir wollen vor allem mehr Anfragen aus dem Innviertel …"></textarea>
+      <div class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><b>Lieber sprechen als tippen?</b> Tippt ins Feld und dann auf das Mikrofon in der Handy-Tastatur. Einfach draufreden, der Text erscheint von selbst.</span></div>
+      <p style="margin-top:18px">Und wenn ihr das lieber persönlich besprecht: Ich komme auch gern auf einen Kaffee oder ein Bier bei euch vorbei.</p>
+      <p style="margin:0">Liebe Grüße<br><b>Franz</b></p>
+    </section>
+
+    <section class="step" data-s="7" hidden>
+      <p class="kicker">Gern auch später</p>
+      <h2>Erzählt mir von IMMOLI</h2>
+      <p class="sub">Für die Texte der neuen Seite brauche ich eine kurze Beschreibung von euch: Wer ihr seid, wie ein Ankauf abläuft, was euch ausmacht. Das müsst ihr nicht hier eintragen, das könnt ihr mir in Ruhe nachschicken.</p>
+      <div class="mic" style="margin-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span><b>Martin, du arbeitest ja gern mit ChatGPT.</b> Kopier einfach den Text unten in ChatGPT. Es stellt dir dann Frage für Frage und fasst am Ende alles zusammen. Das Ergebnis schickst du mir per WhatsApp oder Mail.</span></div>
+      <label for="prompt" class="small" style="display:block;margin-top:16px">Text für ChatGPT</label>
+      <textarea id="prompt" readonly style="min-height:170px;font-size:15px">Du hilfst mir, Inhalte für die neue Website meiner Firma IMMOLI zu sammeln. IMMOLI kauft Immobilien direkt vom Eigentümer, provisionsfrei und zu einem fixen Preis.
+
+Stell mir bitte immer nur EINE Frage auf einmal, auf Deutsch und einfach formuliert. Frag mich nach:
+1. wer wir sind und unsere Geschichte (Michaela und Martin)
+2. wie ein Ankauf bei uns abläuft, Schritt für Schritt
+3. welche Immobilien wir kaufen und in welchen Regionen
+4. wer typischerweise an uns verkauft und welche Sorgen diese Menschen haben
+5. was uns von Maklern und anderen Ankäufern unterscheidet
+6. die häufigsten Fragen, die uns Verkäufer stellen, mit unseren Antworten
+7. Zahlen und Beispiele, die wir zeigen dürfen
+
+Wenn alles beantwortet ist, fasse alles übersichtlich mit Überschriften zusammen, damit ich es an Franz von Storydoo schicken kann.</textarea>
+      <button class="btn back" type="button" id="copyPrompt" style="margin-top:10px;width:100%">Text kopieren</button>
+      <p class="msg" id="promptMsg"></p>
+      <p class="small">Bitte keine Passwörter oder Daten von Kunden eingeben.</p>
+    </section>
+
+    <section class="step" data-s="8" hidden>
+      <h2>Danke, Michaela und Martin!</h2>
+      <p class="sub">So sieht eure Antwort aus. Mit einem Tipp geht sie an Franz.</p>
+      <ul class="sum" id="sum"></ul>
+      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Per WhatsApp an Franz senden</a>
+      <p class="msg" id="msg"></p>
+      <p class="small">Danach schicke ich euch die Details und melde mich für ein kurzes Gespräch.</p>
+    </section>
+
+    <div class="nav">
+      <button class="btn back" id="back" type="button" hidden>Zurück</button>
+      <button class="btn go" id="next" type="button">Los geht's</button>
+    </div>
+  </div>
+  <p class="foot">Storydoo · Analyse von immoli.at, Dezember 2026</p>
+</div>
+
+<script>
+{
+const FINDS=[
+ {k:'Echte Fotos',t:'Keine echten Fotos',d:'Die Bilder sind gekaufte Stockfotos. Verkäufer wollen sehen, wem sie ihr Haus anvertrauen.',svg:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="38" height="28" rx="5"/><circle cx="24" cy="25" r="7.5"/><path d="M17 11l3-5h8l3 5"/><path d="M8 8l32 34" stroke="var(--red)" stroke-width="3"/></svg>'},
+ {k:'Einfacher Kontakt',t:'Kontakt nur per Telefon oder Mail',d:'Kein Formular, kein WhatsApp, kein Rückruf. Jede Hürde kostet Anfragen.',svg:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 10h32a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H20l-9 7v-7H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><circle cx="16" cy="22" r="2" fill="var(--red)" stroke="none"/><circle cx="24" cy="22" r="2" fill="var(--red)" stroke="none"/><circle cx="32" cy="22" r="2" fill="var(--red)" stroke="none"/></svg>'},
+ {k:'Bei Google gefunden werden',t:'Google findet euch schwer',d:'Alles steht auf einer Seite. Für Suchen wie „Haus geerbt verkaufen“ gibt es keine passenden Inhalte.',svg:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="12"/><path d="M29 29l12 12" stroke-width="3.4"/><path d="M15 21l4-4 4 4v6h-8z" stroke="var(--red)"/></svg>'}
+];
+const OPTS={
+ ziel:['Mehr Anfragen von Verkäufern','Professioneller Auftritt','Bei Google gefunden werden','Selbst Texte und Fotos ändern'],
+ kunden:['Erben','Umzug ins Heim','Scheidung','Landwirtschaft','Sanierungsfall','Anleger und Vermieter','Muss schnell verkaufen'],
+ fotos:['Ja, Fotoshooting gern','Wir haben schon Fotos','Später'],
+ wann:['So bald wie möglich','In 2–3 Monaten','Kein Stress'],
+ stil:['Modern und klar','Warm und persönlich','Regional und bodenständig','Hochwertig und edel'],
+ ci:['Ja, das bleibt so','Logo bleibt, der Rest darf neu','Alles darf neu']
+};
+const LBL={ziel:'Ziel',zielAnders:'Ziel, sonstiges',kunden:'Typische Verkäufer',kundenAnders:'Verkäufer, sonstige',fotos:'Fotos',wann:'Online bis',stil:'Stil',ci:'Logo & Farben',farben:'Farben',links:'Gefällt uns',nicht:'Gefällt uns nicht',frei:'Noch dazu'};
+const ORDER=['ziel','zielAnders','kunden','kundenAnders','fotos','wann','stil','ci','farben','links','nicht','frei'];
+const KEY='immoli-kurz-v4';
+let S={step:0,ziel:[],kunden:[],fotos:[],wann:[],stil:[],ci:[],zielAnders:'',kundenAnders:'',farben:'',links:'',nicht:'',frei:''};
+const val=k=>Array.isArray(S[k])?S[k].join(', '):String(S[k]||'').trim();
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const hd=window.claude?.hot?.data;if(hd&&hd.S)Object.assign(S,hd.S);
+S.step=0;
+window.claude?.hot?.snapshot?.(()=>({S}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAST=8;
+
+document.getElementById('finds').innerHTML=FINDS.map(f=>`<div class="find" style="cursor:default">${f.svg}<b>${esc(f.t)}</b><span>${esc(f.d)}</span></div>`).join('');
+document.querySelectorAll('.chips').forEach(c=>{c.innerHTML=OPTS[c.dataset.k].map(o=>`<button type="button" class="chip" data-v="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')});
+
+const paint=()=>{
+ document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',S[c.dataset.k].includes(b.dataset.v))));
+ document.querySelectorAll('[data-t]').forEach(t=>{t.value=S[t.id]||''});
+};
+const text=()=>{
+ const L=['Hallo Franz, hier unsere Antworten zur neuen IMMOLI-Website:',''];
+ ORDER.forEach(k=>{if(val(k))L.push(`*${LBL[k]}:* ${val(k)}`)});
+ L.push('','Michaela & Martin');return L.join('\n');
+};
+const show=()=>{
+ document.querySelectorAll('.step').forEach(s=>s.hidden=+s.dataset.s!==S.step);
+ document.getElementById('bar').style.width=(S.step/LAST*100)+'%';
+ document.getElementById('stepTxt').textContent=S.step===LAST?'Fertig':`Schritt ${S.step+1} von ${LAST}`;
+ const nx=document.getElementById('next'),bk=document.getElementById('back');
+ bk.hidden=S.step===0;nx.hidden=S.step===LAST;
+ nx.textContent=S.step===0?"Los geht's":S.step===LAST-1?'Fertig':'Weiter';
+ if(S.step===LAST){
+  const rows=ORDER.filter(k=>val(k)).map(k=>`<li><b>${LBL[k]}</b><span>${esc(val(k))}</span></li>`);
+  document.getElementById('sum').innerHTML=rows.join('')||'<li><span>Noch nichts ausgewählt. Mit „Zurück“ könnt ihr etwas antippen.</span></li>';
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(text());
+ }
+ save();
+};
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=c.dataset.k,v=b.dataset.v;
+ if(c.hasAttribute('data-multi'))S[k]=S[k].includes(v)?S[k].filter(x=>x!==v):[...S[k],v];else S[k]=S[k][0]===v?[]:[v];paint();save()}));
+document.querySelectorAll('[data-t]').forEach(t=>t.addEventListener('input',()=>{S[t.id]=t.value;save()}));
+const go=d=>{S.step=Math.max(0,Math.min(LAST,S.step+d));show();window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('next').addEventListener('click',()=>go(1));
+document.getElementById('back').addEventListener('click',()=>go(-1));
+document.getElementById('copyPrompt').addEventListener('click',async()=>{const p=document.getElementById('prompt'),m=document.getElementById('promptMsg');try{await navigator.clipboard.writeText(p.value);m.textContent='Kopiert. Jetzt in ChatGPT einfügen und abschicken.'}catch(e){p.focus();p.select();m.textContent='Der Text ist markiert. Bitte selbst kopieren (gedrückt halten, dann „Kopieren“).'}});
+document.getElementById('wa').addEventListener('click',()=>{document.getElementById('msg').textContent='WhatsApp öffnet sich. Wähle Franz aus und tippe auf Senden.'});
+paint();show();
+}
+</script>
+
+</html>
