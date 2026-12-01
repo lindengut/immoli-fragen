@@ -18,6 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--card:light-dark(#ffffff,#221f1c);--ink:light-dark(#141210,#efebe5);--mut:light-dark(#5f5850,#b3aca3);--rule:light-dark(#d9d3cb,#3a3530);--red:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#fbeae6,#3a201a);--chip:light-dark(#8a8178,#7d756b);--chipbg:light-dark(#f4f1ed,#2a2622);--blue:light-dark(#1f5f8b,#6fb0e0);--blue-bg:light-dark(#e4eef6,#17242f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{min-height:100%}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
 .shell{max-width:760px;margin:0 auto;padding-block:clamp(14px,3vw,40px);padding-left:max(4vw,14px,env(safe-area-inset-left,0px));padding-right:max(4vw,14px,env(safe-area-inset-right,0px))}
@@ -178,10 +179,9 @@ Wenn alles beantwortet ist, fasse alles übersichtlich mit Überschriften zusamm
 
     <section class="step" data-s="8" hidden>
       <h2>Danke, Michaela und Martin!</h2>
-      <p class="sub">So sieht eure Antwort aus. Mit einem Tipp geht sie an Franz.</p>
-      <ul class="sum" id="sum"></ul>
-      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Per WhatsApp an Franz senden</a>
-      <button class="btn back" type="button" id="copyAll" style="width:100%;margin-top:10px">Antworten kopieren</button>
+      <p class="sub">Das sind eure Antworten. Mit einem Tipp wird daraus ein Dokument, das ihr direkt per WhatsApp an Franz schickt.</p>
+      <button class="btn wa" type="button" id="doc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Als Dokument an Franz senden</button>
+      <a class="btn back" id="wa" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Oder als Text per WhatsApp senden</a>
       <p class="msg" id="msg"></p>
       <div class="me">
         <div class="avatar" aria-hidden="true">F</div>
@@ -190,6 +190,8 @@ Wenn alles beantwortet ist, fasse alles übersichtlich mit Überschriften zusamm
           <p style="margin:0">Liebe Grüße<br><b>Franz</b></p>
         </div>
       </div>
+      <h3 style="margin:26px 0 0;font-size:18px">Eure Antworten</h3>
+      <ul class="sum" id="sum"></ul>
     </section>
 
     <div class="nav">
@@ -200,6 +202,7 @@ Wenn alles beantwortet ist, fasse alles übersichtlich mit Überschriften zusamm
   <p class="foot">Storydoo · Analyse von immoli.at, Dezember 2026</p>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 {
 const FINDS=[
@@ -235,10 +238,40 @@ const paint=()=>{
  document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',S[c.dataset.k].includes(b.dataset.v))));
  document.querySelectorAll('[data-t]').forEach(t=>{t.value=S[t.id]||''});
 };
+const SECS=[
+ ['Ziel der neuen Website',['ziel','zielAnders']],
+ ['Typische Verkäufer',['kunden','kundenAnders']],
+ ['Fotos und Zeitplan',['fotos','wann']],
+ ['Aussehen',['stil','ci','farben','links','nicht']],
+ ['Über IMMOLI (mit ChatGPT erstellt)',['chatgpt']],
+ ['Sonstiges',['frei']]
+];
 const text=()=>{
- const L=['Hallo Franz, hier unsere Antworten zur neuen IMMOLI-Website:',''];
- ORDER.forEach(k=>{if(val(k))L.push(`*${LBL[k]}:* ${val(k)}`)});
- L.push('','Michaela & Martin');return L.join('\n');
+ const L=['Hallo Franz, hier unsere Antworten zur neuen IMMOLI-Website.'];
+ SECS.forEach(([t,ks])=>{const f=ks.filter(k=>val(k));if(!f.length)return;L.push('',`*${t.toUpperCase()}*`);f.forEach(k=>L.push(ks.length>1?`• ${LBL[k]}: ${val(k)}`:val(k)))});
+ L.push('','Liebe Grüße, Michaela & Martin');return L.join('\n');
+};
+const clean=s=>String(s).replace(/[„“”″]/g,'"').replace(/[‚‘’′]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[•●▪]/g,'-').replace(/\*\*|__/g,'').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF€]/g,'');
+const makePdf=()=>{
+ const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+ const d=new J({unit:'mm',format:'a4'}),M=20,W=170,BOT=280;let y=24;
+ const need=h=>{if(y+h>BOT){d.addPage();y=22}};
+ const put=(t,size,style,rgb,gap)=>{d.setFont('helvetica',style);d.setFontSize(size);d.setTextColor(...rgb);d.splitTextToSize(clean(t),W).forEach(l=>{need(size*.45);d.text(l,M,y);y+=size*.45});y+=gap||0};
+ d.setFillColor(200,55,30);d.rect(M,y-8,14,2.2,'F');y+=4;
+ put('Website-Briefing IMMOLI',22,'bold',[20,18,16],1);
+ const dt=new Date().toLocaleDateString('de-AT',{day:'numeric',month:'long',year:'numeric'});
+ put(`Antworten von Michaela und Martin · ${dt}`.replace('·','-'),11,'normal',[95,88,80],6);
+ SECS.forEach(([t,ks])=>{
+  need(16);d.setDrawColor(207,201,193);d.line(M,y,M+W,y);y+=7;
+  put(t,13,'bold',[200,55,30],2);
+  ks.forEach(k=>{const v=val(k);
+   if(ks.length>1)put(/Anders$/.test(k)?'Ergänzung':k==='ziel'||k==='kunden'?'Ausgewählt':LBL[k],9.5,'bold',[95,88,80],.5);
+   if(!v){put('keine Angabe',10.5,'italic',[150,143,135],3);return}
+   if(k==='chatgpt'){clean(v).split('\n').forEach(line=>{const h=/^\s*#+\s*/.test(line);const tx=line.replace(/^\s*#+\s*/,'');if(!tx.trim()){y+=2;return}put(tx,h?11.5:10.5,h?'bold':'normal',[20,18,16],h?1:.5)});y+=3}
+   else put(v,11,'normal',[20,18,16],3)});
+ });
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(150,143,135);d.text(`Storydoo - Website-Briefing IMMOLI - Seite ${i} von ${n}`,M,290)}
+ return d.output('blob');
 };
 const show=()=>{
  document.querySelectorAll('.step').forEach(s=>s.hidden=+s.dataset.s!==S.step);
@@ -261,7 +294,19 @@ const go=d=>{S.step=Math.max(0,Math.min(LAST,S.step+d));show();window.scrollTo({
 document.getElementById('next').addEventListener('click',()=>go(1));
 document.getElementById('back').addEventListener('click',()=>go(-1));
 document.getElementById('copyPrompt').addEventListener('click',async()=>{const p=document.getElementById('prompt'),m=document.getElementById('promptMsg');try{await navigator.clipboard.writeText(p.value);m.textContent='Kopiert. Jetzt ChatGPT öffnen, einfügen und abschicken.'}catch(e){p.hidden=false;p.focus();p.select();m.textContent='Bitte den Text unten selbst kopieren (gedrückt halten, dann „Kopieren“).'}});
-document.getElementById('copyAll').addEventListener('click',async()=>{const m=document.getElementById('msg');try{await navigator.clipboard.writeText(text());m.textContent='Kopiert. Jetzt in WhatsApp oder in eine Mail an Franz einfügen.'}catch(e){m.textContent='Kopieren ging nicht. Bitte den grünen WhatsApp-Knopf verwenden.'}});
+document.getElementById('doc').addEventListener('click',async()=>{
+ const m=document.getElementById('msg');let blob=null;
+ try{blob=makePdf()}catch(e){blob=null}
+ if(!blob){m.textContent='Das Dokument konnte nicht erstellt werden. Bitte „Oder als Text per WhatsApp senden“ verwenden.';return}
+ const name='IMMOLI Website-Briefing.pdf';
+ let file=null;try{file=new File([blob],name,{type:'application/pdf'})}catch(e){}
+ if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],title:'Website-Briefing IMMOLI',text:'Hallo Franz, hier unsere Antworten zur neuen Website. LG Michaela & Martin'});m.textContent='Danke! Wählt in der Liste WhatsApp und dann Franz aus.';return}
+  catch(e){if(e&&e.name==='AbortError'){m.textContent='Abgebrochen. Einfach noch einmal tippen.';return}}
+ }
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m.textContent='Das Dokument wurde gespeichert („IMMOLI Website-Briefing.pdf“). Bitte per WhatsApp oder Mail an Franz schicken.'}
+ catch(e){m.textContent='Speichern ging hier nicht. Bitte „Oder als Text per WhatsApp senden“ verwenden.'}
+});
 document.getElementById('wa').addEventListener('click',()=>{document.getElementById('msg').textContent='WhatsApp öffnet sich. Wähle Franz aus und tippe auf Senden.'});
 paint();show();
 }
