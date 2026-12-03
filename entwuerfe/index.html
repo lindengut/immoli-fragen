@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMMOLI – Entwürfe für die neue Website</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Outfit";src:url("fonts/outfit.woff2") format("woff2");font-weight:300 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Outfit",system-ui,sans-serif;font-size:1.1rem;line-height:1.55;color:#000;background:#f2f2ef;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid #2e86cd;outline-offset:3px;border-radius:8px}
+main{max-width:1100px;margin:0 auto;padding:64px 24px 80px}
+img.logo{height:54px;width:auto}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.035em;margin:48px 0 12px}
+p.lead{color:#5a5954;font-size:1.25rem;margin:0 0 44px}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.wahl a{display:block;text-decoration:none;border-radius:28px;padding:36px;min-height:300px;position:relative;transition:transform .2s}
+.wahl a:hover{transform:translateY(-4px)}
+.a{background:#000;color:#fff}
+.b{background:#fff;color:#000;border:2px solid #000}
+.wahl span{display:inline-block;font-size:.95rem;font-weight:600;border-radius:999px;padding:4px 14px;background:#c8af45;color:#000}
+.wahl h2{font-size:2.2rem;letter-spacing:-.03em;margin:20px 0 10px;line-height:1.05}
+.wahl p{margin:0;max-width:26em}
+.a p{color:#cfcec8}
+.b p{color:#5a5954}
+.wahl b{position:absolute;left:36px;bottom:32px;font-size:1.05rem}
+.c{color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35)),url("img/innviertel.jpg") center/cover}
+.c p{color:#ecebe6}
+.h{background:#2e86cd;color:#fff}
+.h p{color:#e6f0f9}
+.h span{background:#fff}
+p.alt{margin-top:32px;color:#5a5954;font-size:1rem}
+@media (max-width:720px){.wahl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="img/logo-schwarz.png" alt="IMMOLI" width="899" height="255">
+  <h1>Entwürfe für die neue Website</h1>
+  <p class="lead">Gleicher Aufbau, drei Stimmungen. Bitte alle anschauen, auch am Handy.</p>
+  <div class="wahl">
+    <a class="a" href="entwurf-a.html">
+      <span>Entwurf A</span>
+      <h2>Kräftig in Schwarz</h2>
+      <p>Starker Auftritt, viel Kontrast, Gold als Akzent.</p>
+      <b>Entwurf A ansehen</b>
+    </a>
+    <a class="c" href="entwurf-c.html">
+      <span>Entwurf C</span>
+      <h2>Mit Foto</h2>
+      <p>Großes Bild aus dem Innviertel, der Text gut lesbar auf dunklem Verlauf.</p>
+      <b>Entwurf C ansehen</b>
+    </a>
+    <a class="b" href="entwurf-d.html">
+      <span>Entwurf D</span>
+      <h2>Klar in Weiß</h2>
+      <p>Hell und ruhig. Das LI aus dem Logo dreht sich beim Anklicken und zeigt die wichtigsten Infos.</p>
+      <b>Entwurf D ansehen</b>
+    </a>
+    <a class="h" href="handy-vorschau.html">
+      <span>Handy</span>
+      <h2>Alle am Handy</h2>
+      <p>Entwurf A, C und D nebeneinander in Handygröße, zum Durchscrollen und Ausprobieren.</p>
+      <b>Handy-Vorschau ansehen</b>
+    </a>
+  </div>
+  <p class="alt">Der helle Entwurf B mit der wandernden Zeichnung liegt weiter unter <a href="entwurf-b.html">entwurf-b.html</a>.</p>
+</main>
+</body>
+</html>

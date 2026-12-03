@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entwurf D – IMMOLI – Wir kaufen Ihr Haus, Ihre Wohnung, Ihr Grundstück. Provisionsfrei.</title>
+<meta name="description" content="IMMOLI kauft Häuser, Wohnungen und Grundstücke direkt vom Eigentümer. Fixer Preis, keine Maklerprovision, sichere Bezahlung über Treuhandkonto. Aus Natternbach, in ganz Österreich und Bayern.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M18 29H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5h-1' fill='none' stroke='%23000' stroke-width='3'/%3E%3Crect x='19.5' y='27.5' width='3' height='3' fill='%232e86cd'/%3E%3Cpath d='M10 9v13h6M21 9v13' stroke='%23000' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Outfit";src:url("fonts/outfit.woff2") format("woff2");font-weight:300 800;font-display:swap}
+
+:root{
+  --black:#000;
+  --white:#fff;
+  --stone:#f2f2ef;
+  --line:#dddcd6;
+  --muted:#5a5954;
+  --soft:#a9a8a2;
+  --gold:#c8af45;
+  --blue:#2e86cd;
+  --wrap:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font-family:"Outfit",system-ui,sans-serif;font-size:1.125rem;line-height:1.6;color:var(--black);background:var(--white);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.025em;font-weight:650}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:700;letter-spacing:-.035em}
+h3{font-size:1.35rem;letter-spacing:-.015em}
+p{margin:0}
+.lead{font-size:1.25rem;color:var(--muted);max-width:33em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dot{display:inline-block;width:.17em;height:.17em;background:var(--blue);border-radius:.03em;margin-left:.06em}
+
+/* Knöpfe */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:inherit;font-weight:600;font-size:1.05rem;line-height:1.2;text-decoration:none;border-radius:999px;padding:.95em 1.6em;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn-gold{background:var(--gold);color:var(--black)}
+.btn-gold:hover{background:#dbc35f}
+.btn-white{background:transparent;color:var(--white);border-color:rgba(255,255,255,.55)}
+.btn-white:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
+.btn-black{background:var(--black);color:var(--white)}
+.btn-black:hover{background:#2b2b2a}
+.btn-line{background:transparent;color:var(--black);border-color:var(--black)}
+.btn-line:hover{background:var(--black);color:var(--white)}
+
+/* Kopfzeile */
+.top{position:sticky;top:0;z-index:30;background:var(--black);color:var(--white)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;height:92px}
+.top .logo img{height:50px;width:auto}
+.nav{display:flex;gap:30px;font-size:1.02rem}
+.nav a{text-decoration:none;color:#cfcec8}
+.nav a:hover{color:var(--white)}
+.top-actions{display:flex;gap:10px;align-items:center}
+.top .btn{padding:.7em 1.2em}
+.icon-btn{width:48px;height:48px;padding:0!important;border-radius:50%}
+
+/* Startbereich */
+.hero{background:var(--black);color:var(--white);padding:56px 0 112px;overflow:hidden}
+.hero h1{font-size:clamp(3rem,5.6vw,5.1rem);font-weight:700;letter-spacing:-.045em;line-height:.98}
+.rot{display:block;height:1.05em;overflow:hidden}
+.rot-track{display:block;animation:rot 9s cubic-bezier(.7,0,.25,1) infinite}
+.rot-track span{display:block;height:1.05em;white-space:nowrap}
+@keyframes rot{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-1.05em)}66%,94%{transform:translateY(-2.1em)}100%{transform:translateY(-3.15em)}}
+.hero-row{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center}
+.hero .lead{margin-top:30px}
+.hero .lead{color:#cfcec8;font-size:1.3rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.wa-link{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:#cfcec8;text-decoration:none;font-size:1.05rem}
+.wa-link svg{width:22px;height:22px}
+.wa-link:hover{color:var(--white);text-decoration:underline}
+.facts{list-style:none;margin:44px 0 0;padding:28px 0 0;border-top:1px solid #2c2c2a;display:flex;flex-wrap:wrap;gap:14px 34px;font-size:1rem;color:#cfcec8}
+.facts li{display:flex;align-items:center;gap:10px}
+.facts li::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--gold)}
+
+/* LI-Rahmen: das Kästchen aus dem Logo */
+.li-frame{position:relative;border:7px solid var(--white);border-radius:36px;padding:12px}
+.li-frame::after{content:"";position:absolute;right:54px;bottom:-7px;width:46px;height:7px;background:var(--black)}
+.li-frame::before{content:"";position:absolute;z-index:1;right:66px;bottom:-7px;width:22px;height:7px;background:var(--blue);border-radius:2px}
+
+/* Provisions-Rechner */
+.calc{background:var(--white);color:var(--black);border-radius:24px;padding:32px}
+.calc h2{font-size:1.45rem;letter-spacing:-.02em;font-weight:650}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:22px;font-size:1rem;color:var(--muted)}
+.calc output.price{font-size:1.9rem;font-weight:700;color:var(--black);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.calc input[type=range]{width:100%;margin:14px 0 6px;accent-color:var(--black);height:28px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:#8b8a84}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.result div{border-radius:16px;padding:16px 18px}
+.result .them{background:var(--stone)}
+.result .us{background:var(--black);color:var(--white)}
+.result span{display:block;font-size:.92rem;color:var(--muted);line-height:1.3}
+.result .us span{color:#bdbcb6}
+.result strong{display:block;font-size:2rem;letter-spacing:-.03em;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.result .us strong{color:var(--gold)}
+.calc small{display:block;margin-top:16px;font-size:.82rem;color:#8b8a84;line-height:1.4}
+
+/* Abschnitte */
+section{padding:112px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.head .lead{justify-self:end}
+.stone{background:var(--stone)}
+
+/* Drehkarten */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.flip{perspective:1400px;aspect-ratio:3/4;min-height:330px}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.1,.2,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+@media (hover:hover){.flip:hover .flip-in{transform:rotateY(180deg)}}
+.flip:focus-within .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:26px}
+.front{background:var(--stone);border:2px solid var(--black)}
+.front svg{flex:1;width:100%;min-height:0;margin:8px 0 18px}
+.front h3{font-size:1.7rem;font-weight:700;letter-spacing:-.03em}
+.turn{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:inherit;font-size:.95rem;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.turn svg{width:18px;height:18px;flex:none;margin:0;transition:transform .4s}
+.flip:hover .turn svg{transform:rotate(180deg)}
+.back{background:var(--black);color:var(--white);transform:rotateY(180deg);justify-content:space-between}
+.back h3{font-size:1.5rem;font-weight:700;margin-bottom:14px}
+.back ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:1.02rem;color:#dcdbd5;line-height:1.35}
+.back li{display:flex;gap:10px}
+.back li::before{content:"";flex:none;width:8px;height:8px;margin-top:.45em;border-radius:2px;background:var(--gold)}
+.back .btn{padding:.75em 1.1em;font-size:1rem;margin-top:18px}
+.back .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid #444;background:none;color:var(--white);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer;display:none}
+.flip.on .back .close{display:block}
+
+/* Ablauf */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s;position:relative}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:58px;right:-28px;top:27px;height:4px;background:var(--black)}
+.steps li{counter-increment:s;position:relative}
+.steps li::before{content:counter(s);position:relative;display:grid;place-items:center;width:58px;height:58px;background:var(--stone);border:4px solid var(--black);border-radius:16px;font-weight:700;font-size:1.4rem;margin-bottom:26px}
+.steps li:last-child::before{background:var(--black);color:var(--gold)}
+.steps .when{display:inline-block;font-size:.92rem;font-weight:600;background:var(--white);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--muted)}
+
+/* Vergleich */
+.vs{width:100%;border-collapse:separate;border-spacing:0;font-size:1.08rem}
+.vs th,.vs td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.vs thead th{font-size:1.2rem;font-weight:650;border-bottom:2px solid var(--black);padding-top:24px}
+.vs tbody th{font-weight:500;color:var(--muted);width:22%}
+.vs .us{background:var(--black);color:var(--white);font-weight:500;border-bottom-color:#2c2c2a}
+.vs thead .us{border-radius:20px 20px 0 0;border-bottom-color:var(--black)}
+.vs tbody tr:last-child .us{border-radius:0 0 20px 20px}
+.vs td.us::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--gold);margin-right:12px;transform:translateY(-1px)}
+.note{font-size:.88rem;color:var(--muted);margin-top:18px}
+
+/* Vertrauen und Team */
+.trust{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:start}
+.trust h2{margin-bottom:22px}
+.points{list-style:none;padding:0;margin:40px 0 0}
+.points li{display:grid;grid-template-columns:42px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.points li:last-child{border-bottom:1px solid var(--line)}
+.points i{width:30px;height:30px;border:4px solid var(--black);border-radius:9px;position:relative;margin-top:2px}
+.points i::after{content:"";position:absolute;right:3px;bottom:-4px;width:9px;height:4px;background:var(--blue)}
+.points strong{display:block;font-size:1.15rem;font-weight:650}
+.points span{color:var(--muted)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.person .ph{aspect-ratio:4/5;border-radius:24px;background:var(--white);border:2px solid var(--black);display:grid;place-items:center;text-align:center;color:#8b8a84;font-size:.9rem}
+.person .ph b{display:block;font-size:4.2rem;font-weight:700;color:var(--black);letter-spacing:-.05em;line-height:1}
+.person h3{margin-top:18px;font-size:1.4rem}
+.person .role{color:var(--muted);margin:2px 0 12px;font-size:1rem}
+.person a{display:block;text-decoration:none;font-weight:600}
+.person a+a{font-weight:400;color:var(--muted)}
+.person a:hover{text-decoration:underline}
+
+/* Verkaufs-Check */
+.check-sec{background:var(--black);color:var(--white)}
+.check-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
+.check-sec .lead{color:#cfcec8;margin-top:22px}
+.alt{margin-top:44px;display:grid;gap:12px}
+.alt a{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;text-decoration:none;padding:16px 18px;border:1px solid #333;border-radius:18px;transition:border-color .15s,background .15s}
+.alt a:hover{border-color:var(--white);background:#111}
+.alt .ic{width:54px;height:54px;border-radius:14px;background:var(--gold);color:var(--black);display:grid;place-items:center}
+.alt .ic svg{width:26px;height:26px}
+.alt strong{display:block;font-size:1.3rem;letter-spacing:-.01em}
+.alt span span{color:var(--soft);font-size:.98rem}
+.check{background:var(--white);color:var(--black);border-radius:28px;padding:40px;min-height:440px;display:flex;flex-direction:column}
+.prog{height:6px;background:var(--stone);border-radius:6px;overflow:hidden}
+.prog span{display:block;height:100%;width:25%;background:var(--black);border-radius:6px;transition:width .35s}
+.stepinfo{font-size:.92rem;color:var(--muted);margin:12px 0 26px}
+.step{border:0;margin:0;padding:0;display:none;flex:1;min-width:0}
+.step.on{display:block}
+.step legend{font-size:1.7rem;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-bottom:22px;padding:0}
+.step .sub{font-size:1.15rem;font-weight:650;margin:26px 0 12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles input{position:absolute;opacity:0;pointer-events:none}
+.tiles label{display:flex;align-items:center;gap:12px;min-height:64px;padding:14px 18px;border:2px solid var(--line);border-radius:16px;cursor:pointer;font-weight:550;font-size:1.08rem;transition:border-color .15s,background .15s}
+.tiles label:hover{border-color:var(--black)}
+.tiles input:checked+label{border-color:var(--black);background:var(--black);color:var(--white)}
+.tiles input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+.tiles.small label{min-height:52px;font-size:1rem}
+.field{display:block;margin-bottom:16px}
+.field span{display:block;font-weight:600;font-size:1rem;margin-bottom:8px}
+.field em{font-style:normal;font-weight:400;color:#8b8a84}
+.field input{width:100%;font:inherit;font-size:1.08rem;padding:.8em .95em;border:2px solid var(--line);border-radius:14px;color:var(--black);background:var(--white)}
+.field input:focus{outline:none;border-color:var(--black)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:var(--muted);line-height:1.45;margin-top:6px}
+.consent input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--black)}
+.nav-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.back-btn{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 0;font-size:1rem}
+.back-btn:hover{color:var(--black);text-decoration:underline}
+.err{color:#b3261e;font-size:.95rem;margin-top:14px;display:none}
+.err.show{display:block}
+.done{display:none;flex:1;flex-direction:column;justify-content:center;outline:none}
+.check.sent .done{display:flex}
+.check.sent>*:not(.done){display:none}
+.done h3{font-size:2rem;font-weight:700;letter-spacing:-.03em;margin:22px 0 12px}
+.done p{color:var(--muted);font-size:1.15rem}
+.done small{display:block;margin-top:22px;color:#8b8a84;font-size:.85rem}
+.done .big-dot{width:64px;height:64px;border:6px solid var(--black);border-radius:18px;position:relative}
+.done .big-dot::after{content:"";position:absolute;right:8px;bottom:-6px;width:16px;height:6px;background:var(--blue)}
+
+/* Fragen */
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 60px 24px 0;font-size:1.3rem;font-weight:550;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:38px;height:38px;border:2px solid var(--black);border-radius:11px;display:grid;place-items:center;font-size:1.4rem;font-weight:400;transition:transform .25s,background .2s,color .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg);background:var(--black);color:var(--white)}
+.faq .a{padding:0 0 26px;color:var(--muted);max-width:40em}
+
+/* Fußbereich */
+footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
+.f-top{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-bottom:48px;border-bottom:1px solid #2c2c2a}
+.f-top img{height:64px;width:auto}
+.f-contact{display:flex;flex-wrap:wrap;gap:12px}
+.group{padding:48px 0;border-bottom:1px solid #2c2c2a}
+.group h2{font-size:1.6rem;font-weight:650;color:var(--white);letter-spacing:-.02em}
+.group .intro{margin-top:8px;max-width:44em}
+.firms{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;align-items:start}
+.firm{border:1px solid #333;border-radius:18px;font-size:.95rem;line-height:1.5;transition:border-color .2s,background .2s}
+.firm.main{border-color:#6b5d26}
+.firm[open]{border-color:var(--gold);background:#0e0e0d}
+.firm summary{list-style:none;cursor:pointer;padding:20px 20px 20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.firm summary::-webkit-details-marker{display:none}
+.firm summary strong{display:block;color:var(--white);font-size:1.15rem;font-weight:650;letter-spacing:-.01em}
+.firm summary em{font-style:normal;color:#8b8a84;font-size:.9rem}
+.firm summary i{width:34px;height:34px;border:2px solid #555;border-radius:10px;position:relative;flex:none;transition:border-color .2s}
+.firm summary i::before,.firm summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--white);transform:translate(-50%,-50%)}
+.firm summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.firm summary:hover i{border-color:var(--white)}
+.firm[open] summary i{border-color:var(--gold)}
+.firm[open] summary i::after{transform:translate(-50%,-50%) rotate(0deg)}
+.firm[open] summary em{color:var(--gold)}
+.firm dl{margin:0;padding:0 22px 22px;display:grid;grid-template-columns:1fr;border-top:1px solid #2c2c2a}
+.firm dt{color:#8b8a84;font-size:.82rem;margin-top:12px}
+.firm dd a{white-space:nowrap}
+.firm dd{margin:0;color:#e6e5df}
+.firm dd a{color:var(--white)}
+:root{interpolate-size:allow-keywords}
+.firm::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
+.firm[open]::details-content{height:auto}
+@media (prefers-reduced-motion:reduce){.firm::details-content{transition:none}}
+.legal{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.88rem;color:#8b8a84}
+.legal a{text-decoration:underline;margin-left:14px}
+.legal a:hover{color:var(--white)}
+
+/* Handy-Leiste */
+.mobilebar{display:none}
+.draft{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--gold);color:var(--black);font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rot-track{animation:none}
+  .flip-in,.prog span,.turn svg{transition:none}
+}
+
+@media (max-width:1060px){
+  .nav{display:none}
+  .hero-row,.trust,.check-grid{grid-template-columns:1fr;gap:56px}
+  .cards{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
+  .steps li::after{display:none}
+  .firms{grid-template-columns:1fr 1fr}
+  .head{grid-template-columns:1fr;gap:18px}
+  .head .lead{justify-self:start}
+}
+@media (max-width:720px){
+  body{font-size:1.06rem;padding-bottom:80px}
+  section{padding:76px 0}
+  .top .wrap{height:72px}
+  .top .logo img{height:38px}
+  .top-actions{display:none}
+  .hero{padding:36px 0 80px}
+  .hero h1{font-size:clamp(2.5rem,11.5vw,3.6rem)}
+  .hero .lead{font-size:1.15rem}
+  .hero .actions .btn{width:100%}
+  .li-frame{border-width:5px;border-radius:28px;padding:8px}
+  .li-frame::after{bottom:-5px;height:5px;right:40px;width:36px}
+  .li-frame::before{bottom:-5px;height:5px;right:49px;width:18px}
+  .calc{padding:22px}
+  .result strong{font-size:1.55rem}
+  .cards{grid-template-columns:1fr}
+  .flip{aspect-ratio:auto;height:360px;min-height:0}
+  .steps{grid-template-columns:1fr}
+  .vs thead{display:none}
+  .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:100%}
+  .vs tr{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .vs tbody th{grid-column:1/-1;width:auto;padding:12px 16px 4px;border:0;font-size:.92rem}
+  .vs td{padding:8px 16px 16px;border:0;font-size:1rem}
+  .vs td::before,.vs td.us::before{content:attr(data-l);display:block;width:auto;height:auto;background:none;transform:none;margin:0 0 2px;font-size:.8rem;color:#8b8a84}
+  .vs td.us::before{color:var(--gold)}
+  .vs .us,.vs tbody tr:last-child .us{border-radius:0;padding-top:12px}
+  .vs tbody th + td{padding-top:12px}
+  .team{gap:14px}
+  .person .ph b{font-size:3rem}
+  .check{padding:24px;min-height:0}
+  .step legend{font-size:1.4rem}
+  .tiles{grid-template-columns:1fr}
+  .f-top{grid-template-columns:1fr}
+  .f-top img{height:48px}
+  .firms{grid-template-columns:1fr}
+  .legal a{margin:0 14px 0 0}
+  .mobilebar{display:grid;grid-template-columns:1fr 56px 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line)}
+  .mobilebar .btn{padding:.8em .4em;font-size:1rem}
+  .mobilebar .wa{padding:0;border-radius:50%;width:56px;height:52px;background:var(--stone);color:var(--black)}
+  .draft{top:24px;bottom:auto;right:14px}
+}
+
+/* ===== Gemeinsam für C und D: weiße Kopfzeile, blauer Punkt als Erkennungszeichen ===== */
+.top{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);color:var(--black);border-bottom:1px solid var(--line)}
+.top .logo img{height:54px}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--black)}
+.top .btn-white{color:var(--black);border-color:rgba(0,0,0,.25)}
+.top .btn-white:hover{border-color:var(--black);background:var(--stone)}
+.facts li::before,.back li::before,.vs td.us::before{background:var(--blue)}
+.turn svg{color:var(--blue)}
+.prog span{background:var(--blue)}
+.faq details[open] summary::after{background:var(--blue);border-color:var(--blue)}
+.steps li:last-child::before{color:var(--white)}
+.steps .when::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--blue);margin-right:8px;transform:translateY(-1px)}
+.group h2 .dot{width:.22em;height:.22em}
+@media (max-width:720px){.top .logo img{height:40px}}
+
+/* ===== Entwurf D: klar in Weiß, das LI zum Anklicken ===== */
+.hero{background:var(--white);color:var(--black);padding:64px 0 104px;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M17 27H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-1' fill='%23fff' stroke='%23000' stroke-width='3'/%3E%3Crect x='18' y='25.5' width='3' height='3' fill='%232e86cd'/%3E%3Cpath d='M10 9v11h5M20 9v11' stroke='%23000' stroke-width='2.6' fill='none'/%3E%3C/svg%3E") 4 4, auto}
+.hero a,.hero button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M17 27H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-1' fill='%23fff' stroke='%23000' stroke-width='3'/%3E%3Crect x='18' y='25.5' width='3' height='3' fill='%232e86cd'/%3E%3Cpath d='M10 9v11h5M20 9v11' stroke='%23000' stroke-width='2.6' fill='none'/%3E%3C/svg%3E") 4 4, pointer}
+.hero .lead{color:var(--muted)}
+.hero .btn-white{color:var(--black);border-color:var(--black)}
+.hero .btn-white:hover{background:var(--black);color:var(--white)}
+.wa-link{color:var(--muted)}
+.wa-link:hover{color:var(--black)}
+.facts{border-top-color:var(--line);color:var(--muted)}
+.li-cube{perspective:1600px;width:100%;max-width:430px;justify-self:center;aspect-ratio:1/1.12}
+.li-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.15,1)}
+.li-cube.on .li-in{transform:rotateY(180deg)}
+.li-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.li-hit{flex:1;min-height:0;border:0;background:none;padding:0;width:100%;transition:transform .3s ease}
+.li-hit svg{width:100%;height:100%}
+.li-hit:hover{transform:rotate(-4deg) scale(1.03)}
+.li-hint{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;color:var(--muted);font-size:1.02rem}
+.li-hint .dot{width:12px;height:12px;margin:0}
+.li-back{transform:rotateY(180deg);background:var(--black);color:var(--white);border-radius:36px;padding:36px;justify-content:space-between}
+.li-back h3{font-size:1.6rem;font-weight:700;margin-bottom:20px}
+.li-back ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:1.12rem;color:#e4e3dd}
+.li-back li{display:flex;gap:12px;align-items:baseline}
+.li-back li::before{content:"";flex:none;width:11px;height:11px;border-radius:2px;background:var(--blue)}
+.li-back strong{color:var(--white)}
+.li-back .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.li-back .btn{padding:.8em 1.2em}
+.li-turnback{font:inherit;font-size:1rem;background:none;border:0;color:#bdbcb6;text-decoration:underline;padding:6px}
+.li-turnback:hover{color:var(--white)}
+@keyframes zwinkern{0%,100%{transform:rotateY(0)}35%{transform:rotateY(32deg)}70%{transform:rotateY(-10deg)}}
+.li-cube.zwinkern:not(.on) .li-in{animation:zwinkern 1.5s ease 1}
+.calc-sec{background:var(--stone)}
+.calc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.calc-sec .li-frame{border-color:var(--black)}
+.calc-sec .li-frame::after{background:var(--stone)}
+.calc-sec .calc{box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.check-sec{background:var(--white);color:var(--black)}
+.check-sec .lead{color:var(--muted)}
+.alt a{border-color:var(--line)}
+.alt a:hover{border-color:var(--black);background:var(--stone)}
+.alt span span{color:var(--muted)}
+.check{background:var(--stone)}
+.prog{background:var(--white)}
+.tiles label{background:var(--white)}
+#fragen{background:var(--stone)}
+#fragen .faq details,#fragen .faq details:last-child{border-color:#d3d2cb}
+@media (prefers-reduced-motion:reduce){.li-in,.li-hit{transition:none}.li-cube.zwinkern .li-in{animation:none}}
+@media (max-width:1060px){.calc-grid{grid-template-columns:1fr;gap:36px}}
+@media (max-width:720px){
+  .hero{padding:40px 0 72px}
+  .li-cube{max-width:320px}
+  .li-back{padding:24px;border-radius:28px}
+  .li-back h3{font-size:1.3rem;margin-bottom:14px}
+  .li-back ul{font-size:1rem;gap:9px}
+  .li-back .row{margin-top:14px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.5z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="IMMOLI, zum Seitenanfang"><img src="img/logo-schwarz.png" alt="IMMOLI" width="899" height="255"></a>
+    <nav class="nav" aria-label="Hauptmenü">
+      <a href="#kaufen">Was wir kaufen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#vergleich">Vergleich</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#fragen">Fragen</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-white icon-btn" href="https://wa.me/436641077749" aria-label="IMMOLI auf WhatsApp schreiben"><svg><use href="#i-chat"/></svg></a>
+      <a class="btn btn-gold" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>0664 10 777 49</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-row">
+      <div>
+    <h1 id="h1">
+      <span class="sr">Wir kaufen Ihr Haus, Ihre Wohnung oder Ihr Grundstück.</span>
+      <span aria-hidden="true">Wir kaufen
+        <span class="rot"><span class="rot-track">
+          <span>Ihr Haus<i class="dot"></i></span>
+          <span>Ihre Wohnung<i class="dot"></i></span>
+          <span>Ihr Grundstück<i class="dot"></i></span>
+          <span>Ihr Haus<i class="dot"></i></span>
+        </span></span>
+      </span>
+    </h1>
+        <p class="lead">Direkt, zum fixen Preis und ohne Maklerprovision. Sie reden persönlich mit uns, und wir machen Ihnen ein faires Angebot.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#check">Verkaufs-Check starten</a>
+          <a class="btn btn-white" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>Jetzt anrufen</a>
+        </div>
+        <a class="wa-link" href="https://wa.me/436641077749?text=Hallo%20IMMOLI%2C%20ich%20m%C3%B6chte%20meine%20Immobilie%20verkaufen.%20Hier%20sind%203%20Fotos%3A"><svg><use href="#i-cam"/></svg>Oder einfach 3 Fotos per WhatsApp schicken</a>
+        <ul class="facts">
+          <li>Über 20 Jahre Erfahrung</li>
+          <li>Bezahlung über Treuhandkonto</li>
+          <li>Österreich und Bayern</li>
+        </ul>
+      </div>
+
+      <div class="li-cube" id="licube">
+        <div class="li-in">
+          <div class="li-face li-front">
+            <button class="li-hit" type="button" aria-label="Das LI umdrehen und Infos ansehen">
+              <svg viewBox="0 0 240 240" aria-hidden="true"><path d="M146 224H44a28 28 0 0 1-28-28V44a28 28 0 0 1 28-28h152a28 28 0 0 1 28 28v152a28 28 0 0 1-28 28h-12" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round"/><rect x="155" y="216" width="22" height="16" rx="3" fill="#2e86cd"/><path d="M80 66v104h52" fill="none" stroke="#000" stroke-width="24" stroke-linejoin="round"/><path d="M168 66v104" fill="none" stroke="#000" stroke-width="24"/></svg>
+            </button>
+            <p class="li-hint"><i class="dot" aria-hidden="true"></i>Klicken Sie auf das LI</p>
+          </div>
+          <div class="li-face li-back" inert>
+            <div>
+              <h3>Das bekommen Sie bei IMMOLI</h3>
+              <ul>
+                <li><span><strong>0 €</strong> Provision</span></li>
+                <li><span>Angebot innerhalb von <strong>48 Stunden</strong> möglich</span></li>
+                <li><span>Nur <strong>ein Termin</strong> vor Ort</span></li>
+                <li><span>Bezahlung über ein <strong>Treuhandkonto</strong></span></li>
+              </ul>
+            </div>
+            <div class="row">
+              <a class="btn btn-gold" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>0664 10 777 49</a>
+              <button class="li-turnback" type="button">Zurückdrehen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="calc-sec" id="rechnen" aria-labelledby="h-rechnen">
+  <div class="wrap calc-grid">
+    <div>
+      <h2 id="h-rechnen">Rechnen Sie selbst<i class="dot"></i></h2>
+      <p class="lead" style="margin-top:18px">Schieben Sie den Regler auf Ihren Verkaufspreis. So viel Provision kann beim Verkauf über einen Makler anfallen. Bei IMMOLI zahlen Sie keine.</p>
+    </div>
+    <div class="li-frame">
+        <div class="calc" id="rechner">
+          <h2>Was Sie ein Makler kosten würde</h2>
+          <label for="preis">Verkaufspreis Ihrer Immobilie <output class="price" id="preis-out" for="preis">350.000 €</output></label>
+          <input type="range" id="preis" min="50000" max="1500000" step="10000" value="350000" aria-describedby="rechner-hinweis">
+          <div class="scale" aria-hidden="true"><span>50.000 €</span><span>1,5 Mio. €</span></div>
+          <div class="result" aria-live="polite">
+            <div class="them"><span>Maklerprovision bis zu</span><strong id="prov">12.600 €</strong></div>
+            <div class="us"><span>Provision bei IMMOLI</span><strong>0 €</strong></div>
+          </div>
+          <small id="rechner-hinweis">Gerechnet mit dem gesetzlichen Höchstsatz in Österreich: 3 % vom Kaufpreis plus 20 % USt.</small>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="kaufen" aria-labelledby="h-kaufen">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-kaufen">Was wir kaufen<i class="dot"></i></h2>
+      <p class="lead">Vor allem Häuser, Wohnungen und Grundstücke. Gerne auch, wenn renoviert werden muss. Fahren Sie über eine Karte oder tippen Sie darauf.</p>
+    </div>
+    <div class="cards">
+
+      <article class="flip">
+        <div class="flip-in">
+          <div class="face front">
+            <svg viewBox="0 0 200 150" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M38 134V74l62-48 62 48v60"/><path d="M16 134h168"/><path d="M84 134v-36h32v36"/><rect x="128" y="84" width="20" height="18" rx="3" stroke-width="7"/><rect x="104" y="114" width="7" height="7" fill="#2e86cd" stroke="none"/>
+            </svg>
+            <h3>Häuser</h3>
+            <button class="turn" type="button" aria-label="Mehr zu Häusern"><svg><use href="#i-turn"/></svg>Mehr erfahren</button>
+          </div>
+          <div class="face back">
+            <button class="close" type="button" aria-label="Karte zurückdrehen">×</button>
+            <div>
+              <h3>Häuser</h3>
+              <ul><li>Einfamilienhäuser</li><li>Reihenhäuser und Doppelhaushälften</li><li>Auch geerbt, leer oder renovierungsbedürftig</li></ul>
+            </div>
+            <a class="btn btn-gold" href="#check" data-art="Haus">Check für mein Haus</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip">
+        <div class="flip-in">
+          <div class="face front">
+            <svg viewBox="0 0 200 150" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="56" y="14" width="88" height="120" rx="10"/><path d="M16 134h168"/>
+              <g stroke-width="7"><rect x="74" y="34" width="16" height="14" rx="2"/><rect x="110" y="34" width="16" height="14" rx="2"/><rect x="74" y="64" width="16" height="14" rx="2"/><rect x="74" y="94" width="16" height="14" rx="2"/><rect x="110" y="94" width="16" height="14" rx="2"/></g>
+              <rect x="110" y="64" width="16" height="14" rx="2" fill="#2e86cd" stroke="none"/>
+            </svg>
+            <h3>Wohnungen</h3>
+            <button class="turn" type="button" aria-label="Mehr zu Wohnungen"><svg><use href="#i-turn"/></svg>Mehr erfahren</button>
+          </div>
+          <div class="face back">
+            <button class="close" type="button" aria-label="Karte zurückdrehen">×</button>
+            <div>
+              <h3>Wohnungen</h3>
+              <ul><li>Eigentumswohnungen</li><li>Ganze Wohnanlagen und Zinshäuser</li><li>Auch sanierungsbedürftig</li></ul>
+            </div>
+            <a class="btn btn-gold" href="#check" data-art="Wohnung">Check für meine Wohnung</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip">
+        <div class="flip-in">
+          <div class="face front">
+            <svg viewBox="0 0 200 150" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 134l40-40h128l-40 40z"/><path d="M104 112V30"/><path d="M104 30h46l-10 14 10 14h-46" fill="#2e86cd"/>
+            </svg>
+            <h3>Grundstücke</h3>
+            <button class="turn" type="button" aria-label="Mehr zu Grundstücken"><svg><use href="#i-turn"/></svg>Mehr erfahren</button>
+          </div>
+          <div class="face back">
+            <button class="close" type="button" aria-label="Karte zurückdrehen">×</button>
+            <div>
+              <h3>Grundstücke</h3>
+              <ul><li>Baugrund</li><li>Landwirtschaftliche Flächen</li><li>Wald</li></ul>
+            </div>
+            <a class="btn btn-gold" href="#check" data-art="Grundstück">Check für mein Grundstück</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip">
+        <div class="flip-in">
+          <div class="face front">
+            <svg viewBox="0 0 200 150" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 134V82l44-34 44 34v52"/><path d="M50 134v-30h32v30"/><path d="M10 134h180"/><path d="M152 134v-28"/><path d="M152 26l-30 48h60z"/><path d="M152 50l-26 42h52z"/><rect x="62" y="70" width="8" height="8" fill="#2e86cd" stroke="none"/>
+            </svg>
+            <h3>Und mehr</h3>
+            <button class="turn" type="button" aria-label="Mehr zu weiteren Immobilien"><svg><use href="#i-turn"/></svg>Mehr erfahren</button>
+          </div>
+          <div class="face back">
+            <button class="close" type="button" aria-label="Karte zurückdrehen">×</button>
+            <div>
+              <h3>Und mehr</h3>
+              <ul><li>Mehrfamilienhäuser</li><li>Landwirtschaften und Sacherl</li><li>Sanierungsfälle aller Art</li></ul>
+            </div>
+            <a class="btn btn-gold" href="#check" data-art="Etwas anderes">Check starten</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="stone" id="ablauf" aria-labelledby="h-ablauf">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-ablauf">So schnell geht's<i class="dot"></i></h2>
+      <p class="lead">Ein Anruf, ein Termin vor Ort, ein fixer Preis. Um alles andere kümmern wir uns.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="when">Heute</span><h3>Anfrage</h3><p>Anruf, WhatsApp oder Verkaufs-Check. Das dauert eine Minute.</p></li>
+      <li><span class="when">Nach Vereinbarung</span><h3>Ein Termin vor Ort</h3><p>Wir schauen uns Ihre Immobilie einmal gemeinsam an. Keine Besichtigungstouren mit Fremden.</p></li>
+      <li><span class="when">In 48 Stunden möglich</span><h3>Ihr Angebot</h3><p>Sie bekommen ein faires Angebot zum fixen Preis und entscheiden in Ruhe.</p></li>
+      <li><span class="when">In wenigen Tagen</span><h3>Kauf und Bezahlung</h3><p>Die Bezahlung läuft sicher über ein Treuhandkonto.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="vergleich" aria-labelledby="h-vergleich">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-vergleich">Makler oder IMMOLI?</h2>
+      <p class="lead">Beide Wege führen zum Verkauf. Der Unterschied liegt bei Kosten, Zeit und Nerven.</p>
+    </div>
+    <table class="vs">
+      <thead><tr><th scope="col"><span class="sr">Thema</span></th><th scope="col">Verkauf über Makler</th><th scope="col" class="us">Verkauf an IMMOLI</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Provision</th><td data-l="Makler">Bis zu 3,6 % vom Kaufpreis</td><td class="us" data-l="IMMOLI">Keine</td></tr>
+        <tr><th scope="row">Dauer</th><td data-l="Makler">Mehrere Wochen bis Monate</td><td class="us" data-l="IMMOLI">Wenige Tage</td></tr>
+        <tr><th scope="row">Besichtigungen</th><td data-l="Makler">Viele Termine mit Fremden</td><td class="us" data-l="IMMOLI">Ein Termin mit uns</td></tr>
+        <tr><th scope="row">Privatsphäre</th><td data-l="Makler">Fotos Ihrer Räume im Internet</td><td class="us" data-l="IMMOLI">Diskret, nichts wird veröffentlicht</td></tr>
+        <tr><th scope="row">Zustand</th><td data-l="Makler">Sanierungsfälle schwer zu verkaufen</td><td class="us" data-l="IMMOLI">Wir kaufen auch Sanierungsfälle</td></tr>
+        <tr><th scope="row">Sicherheit</th><td data-l="Makler">Käufer oft ohne fixe Finanzierung</td><td class="us" data-l="IMMOLI">Bezahlung über Treuhandkonto</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Maklerprovision laut österreichischer Immobilienmaklerverordnung: höchstens 3 % des Kaufpreises plus 20 % USt.</p>
+  </div>
+</section>
+
+<section class="stone" id="ueber-uns" aria-labelledby="h-team">
+  <div class="wrap trust">
+    <div>
+      <h2 id="h-team">Sie reden mit Menschen, nicht mit einem Portal<i class="dot"></i></h2>
+      <p class="lead">Ein Hausverkauf ist Vertrauenssache. Deshalb kennen Sie bei uns von Anfang an Ihre Ansprechpartner.</p>
+      <ul class="points">
+        <li><i aria-hidden="true"></i><div><strong>Persönlich</strong><span>Sie sprechen direkt mit dem Geschäftsführer.</span></div></li>
+        <li><i aria-hidden="true"></i><div><strong>Unverbindlich</strong><span>Anfrage und Angebot kosten nichts. Sie können jederzeit Nein sagen.</span></div></li>
+        <li><i aria-hidden="true"></i><div><strong>Sicher</strong><span>Die Bezahlung läuft über ein Treuhandkonto.</span></div></li>
+        <li><i aria-hidden="true"></i><div><strong>Offen</strong><span>Daheim in Natternbach. Alle Firmendaten finden Sie unten auf dieser Seite.</span></div></li>
+      </ul>
+    </div>
+    <div class="team">
+      <article class="person">
+        <div class="ph" aria-hidden="true"><div><b>ML</b>Foto folgt</div></div>
+        <h3>Martin Lindner</h3>
+        <p class="role">Geschäftsführer</p>
+        <a href="tel:+436641077749">0664 10 777 49</a>
+        <a href="mailto:martin@immoli.at">martin@immoli.at</a>
+      </article>
+      <article class="person">
+        <div class="ph" aria-hidden="true"><div><b>MS</b>Foto folgt</div></div>
+        <h3>Michaela Stummer</h3>
+        <p class="role">Partnerin, zuständig für das Büro</p>
+        <a href="tel:+436764343412">0676 434 34 12</a>
+        <a href="mailto:michaela@immoli.at">michaela@immoli.at</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="check-sec" id="check" aria-labelledby="h-check">
+  <div class="wrap check-grid">
+    <div>
+      <h2 id="h-check">Verkaufs-Check in 60 Sekunden<i class="dot"></i></h2>
+      <p class="lead">Vier kurze Fragen zum Antippen. Danach melden wir uns persönlich bei Ihnen. Kostenlos und unverbindlich.</p>
+      <div class="alt">
+        <a href="tel:+436641077749"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><strong>0664 10 777 49</strong><span>Lieber gleich reden? Martin Lindner hebt selbst ab.</span></span></a>
+        <a href="https://wa.me/436641077749?text=Hallo%20IMMOLI%2C%20ich%20m%C3%B6chte%20meine%20Immobilie%20verkaufen.%20Hier%20sind%203%20Fotos%3A"><span class="ic"><svg><use href="#i-cam"/></svg></span><span><strong>3 Fotos per WhatsApp</strong><span>Von außen, von innen, und was Ihnen wichtig ist.</span></span></a>
+      </div>
+    </div>
+
+    <form class="check" id="checkform" novalidate>
+      <div class="prog" aria-hidden="true"><span id="bar"></span></div>
+      <p class="stepinfo" id="stepinfo">Frage 1 von 4</p>
+
+      <fieldset class="step on" data-step="1">
+        <legend>Was möchten Sie verkaufen?</legend>
+        <div class="tiles">
+          <input type="radio" name="art" id="art1" value="Haus"><label for="art1">Haus</label>
+          <input type="radio" name="art" id="art2" value="Wohnung"><label for="art2">Wohnung</label>
+          <input type="radio" name="art" id="art3" value="Grundstück"><label for="art3">Grundstück</label>
+          <input type="radio" name="art" id="art4" value="Etwas anderes"><label for="art4">Etwas anderes</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2">
+        <legend>Wo liegt die Immobilie?</legend>
+        <label class="field"><span>PLZ und Ort</span><input type="text" name="ort" id="ort" autocomplete="postal-code" placeholder="z. B. 4723 Natternbach"></label>
+        <p class="sub">In welchem Zustand ist sie?</p>
+        <div class="tiles small">
+          <input type="radio" name="zustand" id="z1" value="Gut in Schuss"><label for="z1">Gut in Schuss</label>
+          <input type="radio" name="zustand" id="z2" value="Renovierung nötig"><label for="z2">Renovierung nötig</label>
+          <input type="radio" name="zustand" id="z3" value="Sanierungsfall"><label for="z3">Sanierungsfall</label>
+          <input type="radio" name="zustand" id="z4" value="Weiß ich nicht"><label for="z4">Weiß ich nicht</label>
+        </div>
+        <div class="nav-row"><button class="back-btn" type="button" data-go="-1">Zurück</button><button class="btn btn-black" type="button" data-go="1">Weiter</button></div>
+      </fieldset>
+
+      <fieldset class="step" data-step="3">
+        <legend>Wann möchten Sie verkaufen?</legend>
+        <div class="tiles">
+          <input type="radio" name="wann" id="w1" value="So bald wie möglich"><label for="w1">So bald wie möglich</label>
+          <input type="radio" name="wann" id="w2" value="In den nächsten Monaten"><label for="w2">In den nächsten Monaten</label>
+          <input type="radio" name="wann" id="w3" value="Ich informiere mich erst"><label for="w3">Ich informiere mich erst</label>
+        </div>
+        <div class="nav-row"><button class="back-btn" type="button" data-go="-1">Zurück</button></div>
+      </fieldset>
+
+      <fieldset class="step" data-step="4">
+        <legend>Wie erreichen wir Sie?</legend>
+        <label class="field"><span>Ihr Name</span><input type="text" name="name" id="name" autocomplete="name"></label>
+        <label class="field"><span>Telefon</span><input type="tel" name="tel" id="tel" autocomplete="tel"></label>
+        <label class="field"><span>E-Mail <em>(freiwillig)</em></span><input type="email" name="mail" id="mail" autocomplete="email"></label>
+        <label class="consent"><input type="checkbox" id="ok"> <span>Ich bin einverstanden, dass IMMOLI meine Angaben speichert, um meine Anfrage zu bearbeiten. Mehr dazu im <a href="impressum.html#datenschutz">Datenschutz</a>.</span></label>
+        <div class="nav-row"><button class="back-btn" type="button" data-go="-1">Zurück</button><button class="btn btn-gold" type="submit">Rückruf anfordern</button></div>
+      </fieldset>
+
+      <p class="err" id="err" role="alert"></p>
+
+      <div class="done" role="status" tabindex="-1">
+        <div class="big-dot" aria-hidden="true"></div>
+        <h3>Danke, Ihre Anfrage ist da.</h3>
+        <p>Martin Lindner oder Michaela Stummer ruft Sie persönlich zurück.</p>
+        <small>Hinweis zum Entwurf: Der Verkaufs-Check wird erst beim Start der Seite angeschlossen. Es wurde nichts verschickt.</small>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="fragen" aria-labelledby="h-fragen">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-fragen">Häufige Fragen<i class="dot"></i></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Kostet mich das Angebot etwas?</summary>
+        <p class="a">Nein. Anfrage und Angebot sind kostenlos und unverbindlich. Sie entscheiden in Ruhe, ob Sie verkaufen.</p>
+      </details>
+      <details>
+        <summary>Welche Immobilien kaufen Sie?</summary>
+        <p class="a">Vor allem Häuser, Wohnungen und Grundstücke. Außerdem Mehrfamilienhäuser, Wohnanlagen, Zinshäuser, Landwirtschaften, landwirtschaftliche Flächen und Wald. Gerne auch Objekte, die saniert werden müssen.</p>
+      </details>
+      <details>
+        <summary>Kaufen Sie jede Immobilie?</summary>
+        <p class="a">Wir schauen uns jede Anfrage an. Ob wir kaufen, hängt von Lage, Zustand und Rahmenbedingungen ab. Eine ehrliche Antwort bekommen Sie in jedem Fall.</p>
+      </details>
+      <details>
+        <summary>In welcher Region kaufen Sie?</summary>
+        <p class="a">In ganz Österreich und in Bayern.</p>
+      </details>
+      <details>
+        <summary>Wie sicher ist die Bezahlung?</summary>
+        <p class="a">Die Bezahlung läuft über ein Treuhandkonto. Verkauf und Bezahlung sind innerhalb weniger Tage möglich.</p>
+      </details>
+      <details>
+        <summary>Wer ist mein Ansprechpartner?</summary>
+        <p class="a">Martin Lindner oder Michaela Stummer. Nach Ihrer Anfrage meldet sich einer von beiden persönlich bei Ihnen.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <img src="img/logo-weiss.png" alt="IMMOLI" width="899" height="255" loading="lazy">
+      <div class="f-contact">
+        <a class="btn btn-gold" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>0664 10 777 49</a>
+        <a class="btn btn-white" href="mailto:martin@immoli.at">martin@immoli.at</a>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>IMMOLI gehört zur LI Holding<i class="dot"></i></h2>
+      <p class="intro">Klicken Sie auf ein Unternehmen, dann sehen Sie alle Daten.</p>
+      <div class="firms">
+        <details class="firm main">
+          <summary><span><strong>IMMOLI GmbH</strong><em>Alle Daten ansehen</em></span><i aria-hidden="true"></i></summary>
+          <dl>
+            <dt>Sitz</dt><dd>Traunolding 1, 4723 Natternbach</dd>
+            <dt>Geschäftsführer</dt><dd>Martin Lindner</dd>
+            <dt>Telefon</dt><dd><a href="tel:+436641077749">+43 664 10 777 49</a></dd>
+            <dt>E-Mail</dt><dd><a href="mailto:martin@immoli.at">martin@immoli.at</a></dd>
+            <dt>Firmenbuch</dt><dd>FN 435256 h, Landesgericht Wels</dd>
+            <dt>UID</dt><dd>ATU69637789</dd>
+          </dl>
+        </details>
+        <details class="firm">
+          <summary><span><strong>LI Holding GmbH</strong><em>Alle Daten ansehen</em></span><i aria-hidden="true"></i></summary>
+          <dl>
+            <dt>Sitz</dt><dd>Traunolding 1, 4723 Natternbach</dd>
+            <dt>Geschäftsführer</dt><dd>Martin Lindner</dd>
+            <dt>Telefon</dt><dd><a href="tel:+436641077749">+43 664 10 777 49</a></dd>
+            <dt>E-Mail</dt><dd><a href="mailto:martin@immoli.at">martin@immoli.at</a></dd>
+            <dt>Firmenbuch</dt><dd>FN 663991 h, Landesgericht Wels</dd>
+            <dt>UID</dt><dd>ATU82582206</dd>
+          </dl>
+        </details>
+        <details class="firm">
+          <summary><span><strong>M19 GmbH</strong><em>Alle Daten ansehen</em></span><i aria-hidden="true"></i></summary>
+          <dl>
+            <dt>Sitz</dt><dd>Traunolding 1, 4723 Natternbach</dd>
+            <dt>Geschäftsführer</dt><dd>Martin Lindner</dd>
+            <dt>Telefon</dt><dd><a href="tel:+436641077749">+43 664 10 777 49</a></dd>
+            <dt>E-Mail</dt><dd><a href="mailto:martin@immoli.at">martin@immoli.at</a></dd>
+            <dt>Firmenbuch</dt><dd>FN 663741 s, Landesgericht Wels</dd>
+            <dt>Umsatzsteuer</dt><dd>Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG</dd>
+          </dl>
+        </details>
+        <details class="firm">
+          <summary><span><strong>SD Wohnen GmbH</strong><em>Alle Daten ansehen</em></span><i aria-hidden="true"></i></summary>
+          <dl>
+            <dt>Sitz</dt><dd>Traunolding 1, 4723 Natternbach</dd>
+            <dt>Geschäftsführer</dt><dd>Martin Lindner</dd>
+            <dt>Telefon</dt><dd><a href="tel:+436641077749">+43 664 10 777 49</a></dd>
+            <dt>E-Mail</dt><dd><a href="mailto:martin@immoli.at">martin@immoli.at</a></dd>
+            <dt>Firmenbuch</dt><dd>FN 691704 m, Landesgericht Wels</dd>
+            <dt>UID</dt><dd>ATU83941068</dd>
+          </dl>
+        </details>
+      </div>
+    </div>
+
+    <div class="legal">
+      <span>© 2026 IMMOLI GmbH, Traunolding 1, 4723 Natternbach</span>
+      <span><a href="impressum.html">Impressum</a><a href="impressum.html#datenschutz">Datenschutz</a><a href="https://www.facebook.com/profile.php?id=100077651833629" rel="noopener">Facebook</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobilebar">
+  <a class="btn btn-line" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>Anrufen</a>
+  <a class="btn wa" href="https://wa.me/436641077749" aria-label="Auf WhatsApp schreiben"><svg><use href="#i-chat"/></svg></a>
+  <a class="btn btn-black" href="#check">Verkaufs-Check</a>
+</div>
+
+<div class="draft">Entwurf D von Storydoo</div>
+
+<script>
+// Provisions-Rechner
+const preis = document.getElementById('preis');
+const preisOut = document.getElementById('preis-out');
+const prov = document.getElementById('prov');
+const euro = n => new Intl.NumberFormat('de-DE', {maximumFractionDigits: 0}).format(n) + ' €';
+function rechnen() {
+  const p = +preis.value;
+  preisOut.textContent = euro(p);
+  prov.textContent = euro(Math.round(p * 0.036));
+}
+preis.addEventListener('input', rechnen);
+rechnen();
+
+// Drehkarten: antippen zum Umdrehen (Handy), Kreuz zum Zurückdrehen
+document.querySelectorAll('.flip').forEach(card => {
+  card.querySelector('.turn').addEventListener('click', e => { e.stopPropagation(); card.classList.add('on'); });
+  card.querySelector('.close').addEventListener('click', e => { e.stopPropagation(); card.classList.remove('on'); document.activeElement.blur(); });
+  card.addEventListener('click', e => {
+    if (matchMedia('(hover: hover)').matches) return;
+    if (e.target.closest('a')) return;
+    card.classList.add('on');
+  });
+});
+
+// Verkaufs-Check
+const form = document.getElementById('checkform');
+const steps = [...form.querySelectorAll('.step')];
+const bar = document.getElementById('bar');
+const info = document.getElementById('stepinfo');
+const err = document.getElementById('err');
+let cur = 0;
+function zeige(i) {
+  cur = Math.max(0, Math.min(steps.length - 1, i));
+  steps.forEach((s, n) => s.classList.toggle('on', n === cur));
+  bar.style.width = ((cur + 1) / steps.length * 100) + '%';
+  info.textContent = 'Frage ' + (cur + 1) + ' von ' + steps.length;
+  err.classList.remove('show');
+}
+function fehler(t) { err.textContent = t; err.classList.add('show'); }
+form.addEventListener('change', e => {
+  if (e.target.type !== 'radio') return;
+  if (e.target.name === 'art' || e.target.name === 'wann') setTimeout(() => zeige(cur + 1), 220);
+});
+form.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const d = +b.dataset.go;
+  if (d > 0 && cur === 1 && !form.elements.ort.value.trim()) { fehler('Bitte geben Sie PLZ oder Ort der Immobilie an.'); return; }
+  zeige(cur + d);
+}));
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const fehlt = [];
+  if (!form.elements.name.value.trim()) fehlt.push('Ihren Namen');
+  if (!form.elements.tel.value.trim()) fehlt.push('Ihre Telefonnummer');
+  if (!document.getElementById('ok').checked) fehlt.push('Ihr Einverständnis');
+  if (fehlt.length) { fehler('Bitte ergänzen Sie noch ' + fehlt.join(', ').replace(/, ([^,]*)$/, ' und $1') + '.'); return; }
+  form.classList.add('sent');
+  form.querySelector('.done').focus();
+});
+// Karten-Knöpfe wählen die Immobilienart vor
+document.querySelectorAll('[data-art]').forEach(a => a.addEventListener('click', () => {
+  const r = form.querySelector('input[name="art"][value="' + a.dataset.art + '"]');
+  if (r) { r.checked = true; zeige(1); }
+}));
+
+// Entwurf D: das LI dreht sich beim Anklicken und zeigt die Infos
+const cube = document.getElementById('licube');
+const vorne = cube.querySelector('.li-front');
+const hinten = cube.querySelector('.li-back');
+function drehe(an) {
+  cube.classList.toggle('on', an);
+  hinten.inert = !an;
+  vorne.inert = an;
+  (an ? hinten.querySelector('.btn') : cube.querySelector('.li-hit')).focus({preventScroll: true});
+}
+cube.querySelector('.li-hit').addEventListener('click', () => drehe(true));
+cube.querySelector('.li-turnback').addEventListener('click', () => drehe(false));
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => cube.classList.add('zwinkern'), 1300);
+</script>
+</body>
+</html>
