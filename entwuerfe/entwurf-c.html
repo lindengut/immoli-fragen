@@ -15,7 +15,7 @@
   --white:#fff;
   --stone:#f2f2ef;
   --line:#dddcd6;
-  --muted:#5a5954;
+  --muted:#3e3d39;
   --soft:#a9a8a2;
   --gold:#c8af45;
   --blue:#2e86cd;
@@ -52,7 +52,10 @@ p{margin:0}
 /* Kopfzeile */
 .top{position:sticky;top:0;z-index:30;background:var(--black);color:var(--white)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;height:92px}
+.logo{display:flex;align-items:flex-start;perspective:700px;text-decoration:none}
 .top .logo img{height:50px;width:auto}
+.l-li{transform-origin:53% 50%;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.logo:hover .l-li,.logo:focus-visible .l-li{transform:rotateY(360deg)}
 .nav{display:flex;gap:30px;font-size:1.02rem}
 .nav a{text-decoration:none;color:#cfcec8}
 .nav a:hover{color:var(--white)}
@@ -69,7 +72,7 @@ p{margin:0}
 @keyframes rot{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-1.05em)}66%,94%{transform:translateY(-2.1em)}100%{transform:translateY(-3.15em)}}
 .hero-row{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center}
 .hero .lead{margin-top:30px}
-.hero .lead{color:#cfcec8;font-size:1.3rem}
+.hero .lead{color:#e4e3de;font-size:1.3rem}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .wa-link{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:#cfcec8;text-decoration:none;font-size:1.05rem}
 .wa-link svg{width:22px;height:22px}
@@ -229,7 +232,7 @@ section{padding:112px 0}
 /* Fußbereich */
 footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
 .f-top{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-bottom:48px;border-bottom:1px solid #2c2c2a}
-.f-top img{height:64px;width:auto}
+.f-top .logo img{height:64px;width:auto}
 .f-contact{display:flex;flex-wrap:wrap;gap:12px}
 .group{padding:48px 0;border-bottom:1px solid #2c2c2a}
 .group h2{font-size:1.6rem;font-weight:650;color:var(--white);letter-spacing:-.02em}
@@ -315,13 +318,47 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
   .step legend{font-size:1.4rem}
   .tiles{grid-template-columns:1fr}
   .f-top{grid-template-columns:1fr}
-  .f-top img{height:48px}
+  .f-top .logo img{height:48px}
   .firms{grid-template-columns:1fr}
   .legal a{margin:0 14px 0 0}
   .mobilebar{display:grid;grid-template-columns:1fr 56px 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line)}
   .mobilebar .btn{padding:.8em .4em;font-size:1rem}
   .mobilebar .wa{padding:0;border-radius:50%;width:56px;height:52px;background:var(--stone);color:var(--black)}
   .draft{top:24px;bottom:auto;right:14px}
+}
+
+/* WhatsApp-Knopf */
+.btn-wa{background:#25d366;color:#05301b}
+.btn-wa:hover{background:#3ee27a}
+.top .btn-wa{padding:.7em 1.15em}
+.wa-green{color:#25d366}
+.alt .ic-wa{background:#25d366;color:#05301b}
+.faq-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.faq-cta .btn{padding:.75em 1.3em;font-size:1rem}
+.faq .a p{margin:0}
+
+/* LI Holding: Firmen gehen beim Darüberfahren auf */
+.group-head{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.group-head{perspective:600px}
+.li-mini{height:52px;width:auto;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.group.open .li-mini{transform:rotateY(360deg)}
+.group-toggle{font:inherit;font-weight:600;font-size:1rem;color:var(--white);background:none;border:2px solid #555;border-radius:999px;padding:.65em 1.25em;cursor:pointer;white-space:nowrap}
+.group-toggle:hover{border-color:var(--white)}
+.firms-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s ease}
+.group.open .firms-wrap{grid-template-rows:1fr}
+.firms-wrap>.firms{overflow:hidden;min-height:0;margin-top:0;transition:padding .55s ease}
+.group.open .firms-wrap>.firms{padding-top:28px}
+.firms-wrap .firm{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease,border-color .2s,background .2s}
+.group.open .firm{opacity:1;transform:none}
+.group.open .firm:nth-child(2){transition-delay:.08s,.08s,0s,0s}
+.group.open .firm:nth-child(3){transition-delay:.16s,.16s,0s,0s}
+.group.open .firm:nth-child(4){transition-delay:.24s,.24s,0s,0s}
+@media (prefers-reduced-motion:reduce){.firms-wrap,.firms-wrap>.firms,.firms-wrap .firm,.li-mini,.l-li{transition:none}}
+@media (max-width:720px){
+  .group-head{grid-template-columns:auto 1fr;gap:14px 16px}
+  .group-toggle{grid-column:1/-1;justify-self:start}
+  .li-mini{height:42px}
+  .mobilebar .wa{background:#25d366;color:#05301b}
 }
 
 /* ===== Gemeinsam für C und D: weiße Kopfzeile, blauer Punkt als Erkennungszeichen ===== */
@@ -359,13 +396,14 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.5z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-turn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/></symbol>
 </svg>
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="IMMOLI, zum Seitenanfang"><img src="img/logo-schwarz.png" alt="IMMOLI" width="899" height="255"></a>
+    <a class="logo" href="#top" aria-label="IMMOLI, zum Seitenanfang"><img data-kopf class="l-immo" src="img/logo-immo-schwarz.png" alt="IMMOLI" width="612" height="255"><img data-kopf class="l-li" src="img/logo-li-schwarz.png" alt="" width="287" height="255"></a>
     <nav class="nav" aria-label="Hauptmenü">
       <a href="#kaufen">Was wir kaufen</a>
       <a href="#ablauf">Ablauf</a>
@@ -374,8 +412,8 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
       <a href="#fragen">Fragen</a>
     </nav>
     <div class="top-actions">
-      <a class="btn btn-white icon-btn" href="https://wa.me/436641077749" aria-label="IMMOLI auf WhatsApp schreiben"><svg><use href="#i-chat"/></svg></a>
-      <a class="btn btn-gold" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>0664 10 777 49</a>
+      <a class="btn btn-wa" href="https://wa.me/436641077749"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="btn btn-gold" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>+43 664 10 777 49</a>
     </div>
   </div>
 </header>
@@ -402,7 +440,7 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
           <a class="btn btn-gold" href="#check">Verkaufs-Check starten</a>
           <a class="btn btn-white" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>Jetzt anrufen</a>
         </div>
-        <a class="wa-link" href="https://wa.me/436641077749?text=Hallo%20IMMOLI%2C%20ich%20m%C3%B6chte%20meine%20Immobilie%20verkaufen.%20Hier%20sind%203%20Fotos%3A"><svg><use href="#i-cam"/></svg>Oder einfach 3 Fotos per WhatsApp schicken</a>
+        <a class="wa-link" href="https://wa.me/436641077749?text=Hallo%20IMMOLI%2C%20ich%20m%C3%B6chte%20meine%20Immobilie%20verkaufen.%20Hier%20sind%203%20Fotos%3A"><svg class="wa-green"><use href="#i-wa"/></svg>Oder einfach 3 Fotos per WhatsApp schicken</a>
         <ul class="facts">
           <li>Über 20 Jahre Erfahrung</li>
           <li>Bezahlung über Treuhandkonto</li>
@@ -574,14 +612,13 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
         <div class="ph" aria-hidden="true"><div><b>ML</b>Foto folgt</div></div>
         <h3>Martin Lindner</h3>
         <p class="role">Geschäftsführer</p>
-        <a href="tel:+436641077749">0664 10 777 49</a>
+        <a href="tel:+436641077749">+43 664 10 777 49</a>
         <a href="mailto:martin@immoli.at">martin@immoli.at</a>
       </article>
       <article class="person">
         <div class="ph" aria-hidden="true"><div><b>MS</b>Foto folgt</div></div>
         <h3>Michaela Stummer</h3>
-        <p class="role">Partnerin, zuständig für das Büro</p>
-        <a href="tel:+436764343412">0676 434 34 12</a>
+        <p class="role">Partnerin, Büro und Organisation</p>
         <a href="mailto:michaela@immoli.at">michaela@immoli.at</a>
       </article>
     </div>
@@ -594,8 +631,8 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
       <h2 id="h-check">Verkaufs-Check in 60 Sekunden<i class="dot"></i></h2>
       <p class="lead">Vier kurze Fragen zum Antippen. Danach melden wir uns persönlich bei Ihnen. Kostenlos und unverbindlich.</p>
       <div class="alt">
-        <a href="tel:+436641077749"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><strong>0664 10 777 49</strong><span>Lieber gleich reden? Martin Lindner hebt selbst ab.</span></span></a>
-        <a href="https://wa.me/436641077749?text=Hallo%20IMMOLI%2C%20ich%20m%C3%B6chte%20meine%20Immobilie%20verkaufen.%20Hier%20sind%203%20Fotos%3A"><span class="ic"><svg><use href="#i-cam"/></svg></span><span><strong>3 Fotos per WhatsApp</strong><span>Von außen, von innen, und was Ihnen wichtig ist.</span></span></a>
+        <a href="tel:+436641077749"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><strong>+43 664 10 777 49</strong><span>Lieber gleich reden? Martin Lindner hebt selbst ab.</span></span></a>
+        <a href="https://wa.me/436641077749?text=Hallo%20IMMOLI%2C%20ich%20m%C3%B6chte%20meine%20Immobilie%20verkaufen.%20Hier%20sind%203%20Fotos%3A"><span class="ic ic-wa"><svg><use href="#i-wa"/></svg></span><span><strong>3 Fotos per WhatsApp</strong><span>Von außen, von innen, und was Ihnen wichtig ist.</span></span></a>
       </div>
     </div>
 
@@ -650,7 +687,7 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
       <div class="done" role="status" tabindex="-1">
         <div class="big-dot" aria-hidden="true"></div>
         <h3>Danke, Ihre Anfrage ist da.</h3>
-        <p>Martin Lindner oder Michaela Stummer ruft Sie persönlich zurück.</p>
+        <p>Martin Lindner ruft Sie persönlich zurück.</p>
         <small>Hinweis zum Entwurf: Der Verkaufs-Check wird erst beim Start der Seite angeschlossen. Es wurde nichts verschickt.</small>
       </div>
     </form>
@@ -685,7 +722,7 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
       </details>
       <details>
         <summary>Wer ist mein Ansprechpartner?</summary>
-        <p class="a">Martin Lindner oder Michaela Stummer. Nach Ihrer Anfrage meldet sich einer von beiden persönlich bei Ihnen.</p>
+        <div class="a"><p>Ihr Ansprechpartner ist Martin Lindner, der Geschäftsführer. Er meldet sich persönlich bei Ihnen. Sie können ihn auch gleich direkt erreichen:</p><div class="faq-cta"><a class="btn btn-black" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>+43 664 10 777 49</a><a class="btn btn-wa" href="https://wa.me/436641077749"><svg><use href="#i-wa"/></svg>WhatsApp an Martin</a></div></div>
       </details>
     </div>
   </div>
@@ -696,17 +733,23 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <img src="img/logo-weiss.png" alt="IMMOLI" width="899" height="255" loading="lazy">
+      <a class="logo f-logo" href="#top" aria-label="IMMOLI, zum Seitenanfang"><img class="l-immo" src="img/logo-immo-weiss.png" alt="IMMOLI" width="612" height="255" loading="lazy"><img class="l-li" src="img/logo-li-weiss.png" alt="" width="287" height="255" loading="lazy"></a>
       <div class="f-contact">
-        <a class="btn btn-gold" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>0664 10 777 49</a>
+        <a class="btn btn-gold" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>+43 664 10 777 49</a>
         <a class="btn btn-white" href="mailto:martin@immoli.at">martin@immoli.at</a>
       </div>
     </div>
 
-    <div class="group">
-      <h2>IMMOLI gehört zur LI Holding<i class="dot"></i></h2>
-      <p class="intro">Klicken Sie auf ein Unternehmen, dann sehen Sie alle Daten.</p>
-      <div class="firms">
+    <div class="group" id="gruppe">
+      <div class="group-head">
+        <img class="li-mini" src="img/logo-li-weiss.png" alt="" width="287" height="255" loading="lazy">
+        <div>
+          <h2>IMMOLI gehört zur LI Holding<i class="dot"></i></h2>
+          <p class="intro">Alle Unternehmen der Gruppe mit ihren Firmendaten.</p>
+        </div>
+        <button class="group-toggle" type="button" aria-expanded="false" aria-controls="firmen">Unternehmen zeigen</button>
+      </div>
+      <div class="firms-wrap" id="firmen"><div class="firms">
         <details class="firm main">
           <summary><span><strong>IMMOLI GmbH</strong><em>Alle Daten ansehen</em></span><i aria-hidden="true"></i></summary>
           <dl>
@@ -751,7 +794,7 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
             <dt>UID</dt><dd>ATU83941068</dd>
           </dl>
         </details>
-      </div>
+      </div></div>
     </div>
 
     <div class="legal">
@@ -763,7 +806,7 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
 
 <div class="mobilebar">
   <a class="btn btn-line" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>Anrufen</a>
-  <a class="btn wa" href="https://wa.me/436641077749" aria-label="Auf WhatsApp schreiben"><svg><use href="#i-chat"/></svg></a>
+  <a class="btn wa" href="https://wa.me/436641077749" aria-label="Martin Lindner auf WhatsApp schreiben"><svg><use href="#i-wa"/></svg></a>
   <a class="btn btn-black" href="#check">Verkaufs-Check</a>
 </div>
 
@@ -833,6 +876,20 @@ document.querySelectorAll('[data-art]').forEach(a => a.addEventListener('click',
   const r = form.querySelector('input[name="art"][value="' + a.dataset.art + '"]');
   if (r) { r.checked = true; zeige(1); }
 }));
+
+// LI Holding: Firmen zeigen (Maus darüber oder Knopf)
+const gruppe = document.getElementById('gruppe');
+const firmen = document.getElementById('firmen');
+const gKnopf = gruppe.querySelector('.group-toggle');
+function zeigeFirmen(an) {
+  gruppe.classList.toggle('open', an);
+  gKnopf.setAttribute('aria-expanded', an);
+  gKnopf.textContent = an ? 'Unternehmen ausblenden' : 'Unternehmen zeigen';
+  firmen.inert = !an;
+}
+firmen.inert = true;
+gruppe.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) zeigeFirmen(true); });
+gKnopf.addEventListener('click', () => zeigeFirmen(!gruppe.classList.contains('open')));
 </script>
 </body>
 </html>
