@@ -328,11 +328,12 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
 }
 
 /* WhatsApp-Knopf */
-.btn-wa{background:#25d366;color:#05301b}
-.btn-wa:hover{background:#3ee27a}
-.top .btn-wa{padding:.7em 1.15em}
+.wa-round{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#25d366;color:#fff;transition:transform .15s,background .15s}
+.wa-round svg{width:58%;height:58%}
+.wa-round:hover{background:#1ebe5a;transform:scale(1.06)}
+.faq-cta{align-items:center}
 .wa-green{color:#25d366}
-.alt .ic-wa{background:#25d366;color:#05301b}
+.alt .ic-wa{background:#25d366;color:#fff;border-radius:50%}
 .faq-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .faq-cta .btn{padding:.75em 1.3em;font-size:1rem}
 .faq .a p{margin:0}
@@ -358,7 +359,8 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
   .group-head{grid-template-columns:auto 1fr;gap:14px 16px}
   .group-toggle{grid-column:1/-1;justify-self:start}
   .li-mini{height:42px}
-  .mobilebar .wa{background:#25d366;color:#05301b}
+  .mobilebar .wa{background:#25d366;color:#fff;width:52px;height:52px;justify-self:center}
+  .mobilebar .wa svg{width:28px;height:28px}
 }
 
 /* ===== Entwurf E: Anthrazit statt Schwarz ===== */
@@ -369,15 +371,13 @@ html{scroll-padding-top:150px}
 .tb-who{margin:0;display:flex;align-items:center;gap:10px;font-size:.98rem;color:var(--muted)}
 .tb-who .dot{width:9px;height:9px;margin:0}
 .tb-actions{display:flex;align-items:center;gap:8px}
-.tb-call,.tb-wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:1rem;border-radius:999px;padding:.38em .95em;transition:background .15s,color .15s}
-.tb-call svg,.tb-wa svg{width:18px;height:18px}
+.tb-call{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:1rem;border-radius:999px;padding:.38em .95em;transition:background .15s,color .15s}
+.tb-call svg{width:18px;height:18px}
 .tb-call{color:var(--black)}
 .tb-call .tb-lbl{font-weight:500;color:var(--muted)}
 .tb-call strong{font-weight:700;letter-spacing:.01em;white-space:nowrap}
-.tb-wa{white-space:nowrap}
 .tb-call:hover{background:var(--stone)}
-.tb-wa{background:#25d366;color:#05301b}
-.tb-wa:hover{background:#3ee27a}
+.tb-wa{width:34px;height:34px}
 .top{background:var(--anth)}
 .top .mainbar{height:88px;border-bottom:1px solid var(--anth-line)}
 .nav{gap:34px;font-size:1.06rem}
@@ -412,7 +412,7 @@ footer{background:var(--anth-dark);color:#dddcd6}
   .tb-who{display:none}
   .tb-actions{width:100%;justify-content:space-between}
   .tb-call{padding-left:0}
-  .tb-call,.tb-wa{font-size:.98rem}
+  .tb-call{font-size:.98rem}
   .top .mainbar{height:68px}
   .draft{top:62px}
 }
@@ -435,7 +435,7 @@ footer{background:var(--anth-dark);color:#dddcd6}
       <p class="tb-who"><i class="dot" aria-hidden="true"></i>Ihr Ansprechpartner: Martin Lindner, Geschäftsführer</p>
       <div class="tb-actions">
         <a class="tb-call" href="tel:+436641077749"><svg><use href="#i-phone"/></svg><span class="tb-lbl">Anrufen</span><strong>+43 664 10 777 49</strong></a>
-        <a class="tb-wa" href="https://wa.me/436641077749"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="wa-round tb-wa" href="https://wa.me/436641077749" aria-label="Auf WhatsApp schreiben" title="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       </div>
     </div>
   </div>
@@ -756,7 +756,7 @@ footer{background:var(--anth-dark);color:#dddcd6}
       </details>
       <details>
         <summary>Wer ist mein Ansprechpartner?</summary>
-        <div class="a"><p>Ihr Ansprechpartner ist Martin Lindner, der Geschäftsführer. Er meldet sich persönlich bei Ihnen. Sie können ihn auch gleich direkt erreichen:</p><div class="faq-cta"><a class="btn btn-black" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>+43 664 10 777 49</a><a class="btn btn-wa" href="https://wa.me/436641077749"><svg><use href="#i-wa"/></svg>WhatsApp an Martin</a></div></div>
+        <div class="a"><p>Ihr Ansprechpartner ist Martin Lindner, der Geschäftsführer. Er meldet sich persönlich bei Ihnen. Sie können ihn auch gleich direkt erreichen:</p><div class="faq-cta"><a class="btn btn-black" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>+43 664 10 777 49</a><a class="wa-round" href="https://wa.me/436641077749" aria-label="Martin Lindner auf WhatsApp schreiben" title="WhatsApp an Martin"><svg><use href="#i-wa"/></svg></a></div></div>
       </details>
     </div>
   </div>

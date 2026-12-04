@@ -328,11 +328,12 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
 }
 
 /* WhatsApp-Knopf */
-.btn-wa{background:#25d366;color:#05301b}
-.btn-wa:hover{background:#3ee27a}
-.top .btn-wa{padding:.7em 1.15em}
+.wa-round{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#25d366;color:#fff;transition:transform .15s,background .15s}
+.wa-round svg{width:58%;height:58%}
+.wa-round:hover{background:#1ebe5a;transform:scale(1.06)}
+.faq-cta{align-items:center}
 .wa-green{color:#25d366}
-.alt .ic-wa{background:#25d366;color:#05301b}
+.alt .ic-wa{background:#25d366;color:#fff;border-radius:50%}
 .faq-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .faq-cta .btn{padding:.75em 1.3em;font-size:1rem}
 .faq .a p{margin:0}
@@ -358,7 +359,8 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
   .group-head{grid-template-columns:auto 1fr;gap:14px 16px}
   .group-toggle{grid-column:1/-1;justify-self:start}
   .li-mini{height:42px}
-  .mobilebar .wa{background:#25d366;color:#05301b}
+  .mobilebar .wa{background:#25d366;color:#fff;width:52px;height:52px;justify-self:center}
+  .mobilebar .wa svg{width:28px;height:28px}
 }
 
 /* ===== Gemeinsam für C und D: weiße Kopfzeile, blauer Punkt als Erkennungszeichen ===== */
@@ -412,7 +414,7 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
       <a href="#fragen">Fragen</a>
     </nav>
     <div class="top-actions">
-      <a class="btn btn-wa" href="https://wa.me/436641077749"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="wa-round" href="https://wa.me/436641077749" aria-label="Auf WhatsApp schreiben" title="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       <a class="btn btn-gold" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>+43 664 10 777 49</a>
     </div>
   </div>
@@ -722,7 +724,7 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
       </details>
       <details>
         <summary>Wer ist mein Ansprechpartner?</summary>
-        <div class="a"><p>Ihr Ansprechpartner ist Martin Lindner, der Geschäftsführer. Er meldet sich persönlich bei Ihnen. Sie können ihn auch gleich direkt erreichen:</p><div class="faq-cta"><a class="btn btn-black" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>+43 664 10 777 49</a><a class="btn btn-wa" href="https://wa.me/436641077749"><svg><use href="#i-wa"/></svg>WhatsApp an Martin</a></div></div>
+        <div class="a"><p>Ihr Ansprechpartner ist Martin Lindner, der Geschäftsführer. Er meldet sich persönlich bei Ihnen. Sie können ihn auch gleich direkt erreichen:</p><div class="faq-cta"><a class="btn btn-black" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>+43 664 10 777 49</a><a class="wa-round" href="https://wa.me/436641077749" aria-label="Martin Lindner auf WhatsApp schreiben" title="WhatsApp an Martin"><svg><use href="#i-wa"/></svg></a></div></div>
       </details>
     </div>
   </div>
