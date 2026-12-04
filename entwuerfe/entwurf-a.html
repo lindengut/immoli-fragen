@@ -40,8 +40,10 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:inherit;font-weight:600;font-size:1.05rem;line-height:1.2;text-decoration:none;border-radius:999px;padding:.95em 1.6em;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s}
 .btn:active{transform:scale(.98)}
 .btn svg{width:1.15em;height:1.15em;flex:none}
-.btn-gold{background:var(--gold);color:var(--black)}
-.btn-gold:hover{background:#dbc35f}
+.btn-gold{background-color:var(--gold);background-image:linear-gradient(115deg,#c8af45 0%,#c8af45 33%,#dcc767 42%,#f7edbb 50%,#dcc767 58%,#c8af45 67%,#c8af45 100%);background-size:300% 100%;background-position:100% 0;color:var(--black);animation:goldglanz 4.5s ease-in-out infinite}
+@keyframes goldglanz{0%{background-position:100% 0}40%,100%{background-position:0 0}}
+.btn-gold:hover{animation-duration:1.4s;box-shadow:0 6px 22px rgba(200,175,69,.45)}
+@media (prefers-reduced-motion:reduce){.btn-gold{animation:none;background-image:none}}
 .btn-white{background:transparent;color:var(--white);border-color:rgba(255,255,255,.55)}
 .btn-white:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
 .btn-black{background:var(--black);color:var(--white)}
@@ -166,6 +168,7 @@ section{padding:112px 0}
 .team{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .person .ph{aspect-ratio:4/5;border-radius:24px;background:var(--white);border:2px solid var(--black);display:grid;place-items:center;text-align:center;color:#8b8a84;font-size:.9rem}
 .person .ph b{display:block;font-size:4.2rem;font-weight:700;color:var(--black);letter-spacing:-.05em;line-height:1}
+.person .foto{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:24px;border:2px solid var(--black);background:var(--white)}
 .person h3{margin-top:18px;font-size:1.4rem}
 .person .role{color:var(--muted);margin:2px 0 12px;font-size:1rem}
 .person a{display:block;text-decoration:none;font-weight:600}
@@ -228,6 +231,9 @@ section{padding:112px 0}
 .faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:38px;height:38px;border:2px solid var(--black);border-radius:11px;display:grid;place-items:center;font-size:1.4rem;font-weight:400;transition:transform .25s,background .2s,color .2s}
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg);background:var(--black);color:var(--white)}
 .faq .a{padding:0 0 26px;color:var(--muted);max-width:40em}
+.faq details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
+.faq details[open]::details-content{height:auto}
+@media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}}
 
 /* Fußbereich */
 footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
@@ -582,14 +588,14 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
     </div>
     <div class="team">
       <article class="person">
-        <div class="ph" aria-hidden="true"><div><b>ML</b>Foto folgt</div></div>
+        <img class="foto" src="img/martin-platzhalter.jpg" alt="Martin Lindner" loading="lazy">
         <h3>Martin Lindner</h3>
         <p class="role">Geschäftsführer</p>
         <a href="tel:+436641077749">+43 664 10 777 49</a>
         <a href="mailto:martin@immoli.at">martin@immoli.at</a>
       </article>
       <article class="person">
-        <div class="ph" aria-hidden="true"><div><b>MS</b>Foto folgt</div></div>
+        <img class="foto" src="img/michaela-platzhalter.jpg" alt="Michaela Stummer" loading="lazy">
         <h3>Michaela Stummer</h3>
         <p class="role">Partnerin, Büro und Organisation</p>
         <a href="mailto:michaela@immoli.at">michaela@immoli.at</a>
@@ -673,27 +679,27 @@ footer{background:var(--black);color:#cfcec8;font-size:1rem;padding:96px 0 40px}
       <h2 id="h-fragen">Häufige Fragen</h2>
     </div>
     <div class="faq">
-      <details>
+      <details name="faq">
         <summary>Kostet mich das Angebot etwas?</summary>
         <p class="a">Nein. Anfrage und Angebot sind kostenlos und unverbindlich. Sie entscheiden in Ruhe, ob Sie verkaufen.</p>
       </details>
-      <details>
+      <details name="faq">
         <summary>Welche Immobilien kaufen Sie?</summary>
         <p class="a">Vor allem Häuser, Wohnungen und Grundstücke. Außerdem Mehrfamilienhäuser, Wohnanlagen, Zinshäuser, Landwirtschaften, landwirtschaftliche Flächen und Wald. Gerne auch Objekte, die saniert werden müssen.</p>
       </details>
-      <details>
+      <details name="faq">
         <summary>Kaufen Sie jede Immobilie?</summary>
         <p class="a">Wir schauen uns jede Anfrage an. Ob wir kaufen, hängt von Lage, Zustand und Rahmenbedingungen ab. Eine ehrliche Antwort bekommen Sie in jedem Fall.</p>
       </details>
-      <details>
+      <details name="faq">
         <summary>In welcher Region kaufen Sie?</summary>
         <p class="a">In ganz Österreich und in Bayern.</p>
       </details>
-      <details>
+      <details name="faq">
         <summary>Wie sicher ist die Bezahlung?</summary>
         <p class="a">Die Bezahlung läuft über ein Treuhandkonto. Verkauf und Bezahlung sind innerhalb weniger Tage möglich.</p>
       </details>
-      <details>
+      <details name="faq">
         <summary>Wer ist mein Ansprechpartner?</summary>
         <div class="a"><p>Ihr Ansprechpartner ist Martin Lindner, der Geschäftsführer. Er meldet sich persönlich bei Ihnen. Sie können ihn auch gleich direkt erreichen:</p><div class="faq-cta"><a class="btn btn-black" href="tel:+436641077749"><svg><use href="#i-phone"/></svg>+43 664 10 777 49</a><a class="wa-round" href="https://wa.me/436641077749" aria-label="Martin Lindner auf WhatsApp schreiben" title="WhatsApp an Martin"><svg><use href="#i-wa"/></svg></a></div></div>
       </details>
@@ -863,6 +869,16 @@ function zeigeFirmen(an) {
 firmen.inert = true;
 gruppe.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) zeigeFirmen(true); });
 gKnopf.addEventListener('click', () => zeigeFirmen(!gruppe.classList.contains('open')));
+</script>
+<script>
+/* Häufige Fragen: immer nur eine offen */
+document.querySelectorAll(".faq details").forEach(function(d){
+  d.addEventListener("toggle",function(){
+    if(!d.open) return;
+    document.querySelectorAll(".faq details[open]").forEach(function(o){ if(o!==d) o.open=false; });
+    setTimeout(function(){ var r=d.getBoundingClientRect(); if(r.top<70) window.scrollBy({top:r.top-90,behavior:"smooth"}); },320);
+  });
+});
 </script>
 </body>
 </html>
